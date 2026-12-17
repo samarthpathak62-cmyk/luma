@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "luma",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "luma"
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_STORAGE_TYPE": "d1",
+    "SITE_NAME": "Luma",
+    "NEXT_PUBLIC_ENABLE_REGISTER": "true",
+    "USERNAME": "Devlin"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "luma-db",
+      "database_id": "7f5435f6-588d-4b84-a298-454906597b00"
+    }
+  ]
+}
