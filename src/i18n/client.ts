@@ -18,16 +18,8 @@ function normalizeLanguage(value?: string | null): AppLanguage {
   const normalized = (value || '').toLowerCase();
   if (normalized.startsWith('zh')) return 'zh';
   if (normalized.startsWith('hi')) return 'hi';
-  if (normalized.startsWith('es')) return 'es';
-  if (normalized.startsWith('fr')) return 'fr';
-  if (normalized.startsWith('de')) return 'de';
-  if (normalized.startsWith('ja')) return 'ja';
-  if (normalized.startsWith('ko')) return 'ko';
-  if (normalized.startsWith('pt')) return 'pt';
-  if (normalized.startsWith('ru')) return 'ru';
-  if (normalized.startsWith('ar')) return 'ar';
   if (normalized.startsWith('en')) return 'en';
-  // Check if it's a supported language
+  // Only return languages that exist in resources
   if (supportedLanguages.includes(normalized as AppLanguage)) {
     return normalized as AppLanguage;
   }
@@ -55,25 +47,9 @@ export function persistLanguage(language: AppLanguage) {
       ? 'zh-CN'
       : language === 'hi'
         ? 'hi-IN'
-        : language === 'es'
-          ? 'es-ES'
-          : language === 'fr'
-            ? 'fr-FR'
-            : language === 'de'
-              ? 'de-DE'
-              : language === 'ja'
-                ? 'ja-JP'
-                : language === 'ko'
-                  ? 'ko-KR'
-                  : language === 'pt'
-                    ? 'pt-BR'
-                    : language === 'ru'
-                      ? 'ru-RU'
-                      : language === 'ar'
-                        ? 'ar-SA'
-                        : 'en';
+        : 'en';
   document.documentElement.lang = htmlLang;
-  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = 'ltr';
 }
 
 export function getCurrentTmdbLanguage(language?: string): TmdbLanguage {
