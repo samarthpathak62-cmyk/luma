@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-import { normalizeTmdbLanguage } from '@/lib/tmdb-language';
+import { normalizeTmdbLanguage, getSubtitleLanguageCode } from '@/lib/tmdb-language';
 import {
   buildTmdbProviderStorageId,
   buildTmdbProviderUrl,
@@ -57,7 +57,7 @@ async function fetchTmdbSeason(
 
   const params = new URLSearchParams({
     api_key: apiKey,
-    language: tmdbLanguage === 'zh-CN' ? 'zh-CN' : 'en-US',
+    language: tmdbLanguage,
   });
 
   try {
@@ -156,6 +156,9 @@ export async function GET(request: Request) {
       mediaType === 'tv'
         ? await fetchTmdbSeason(tmdbId, season, tmdbLanguage, controller.signal)
         : null;
+    const subtitleLang =
+      searchParams.get('subtitleLang') ||
+      getSubtitleLanguageCode(tmdbLanguage);
     const embedUrl = buildTmdbProviderUrl({
       tmdbId,
       mediaType,
@@ -163,7 +166,7 @@ export async function GET(request: Request) {
       season,
       episode,
       accentColor: searchParams.get('color') || '557efc',
-      subtitleLang: searchParams.get('subtitleLang') || 'en',
+      subtitleLang,
     });
 
     return NextResponse.json(
