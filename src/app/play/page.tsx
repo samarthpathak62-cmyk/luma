@@ -50,9 +50,11 @@ import {
 import { SearchResult } from '@/lib/types';
 
 import PageLayout from '@/components/PageLayout';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 import TmdbDetailModal from '@/components/TmdbDetailModal';
 
 import { getCurrentTmdbLanguage } from '@/i18n/client';
+import { getSubtitleLanguageCode } from '@/lib/tmdb-language';
 
 interface TmdbPlayDetail {
   id: number;
@@ -778,6 +780,7 @@ function PlayPageClient() {
       type: input.mediaType,
       provider: normalizeTmdbPlayerProvider(input.provider),
       tmdbLanguage: getCurrentTmdbLanguage(),
+      subtitleLang: getSubtitleLanguageCode(),
     });
 
     if (input.mediaType === 'tv') {
@@ -1845,6 +1848,17 @@ function PlayPageClient() {
     };
   }, [closeSeasonMenu, seasonMenuOpen]);
 
+
+  // Reload playback when language changes so subtitle/audio preference is applied
+  const languageReloadRef = useRef(i18n.language);
+  useEffect(() => {
+    if (languageReloadRef.current === i18n.language) return;
+    languageReloadRef.current = i18n.language;
+    if (!tmdbMode || !tmdbPlayerId) return;
+    // Re-resolve with new language
+    void switchTmdbPlayback({ provider: playerProvider });
+  }, [i18n.language]);
+
   const LoadingIcon =
     loadingStage === 'preferring'
       ? Zap
@@ -2454,6 +2468,7 @@ function PlayPageClient() {
                   ) : null}
                 </div>
               ) : null}
+              <LanguageSwitcher className="ml-2" />
             </div>
           </div>
 
