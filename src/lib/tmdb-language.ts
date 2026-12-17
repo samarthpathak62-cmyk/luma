@@ -84,3 +84,22 @@ export function appendTmdbLanguageParam(
   params.set('tmdbLanguage', normalizeTmdbLanguage(language));
   return params;
 }
+
+/** Map app/TMDB language to a short code suitable for player subtitle params (VidFast etc.) */
+export function getSubtitleLanguageCode(language?: string | null): string {
+  const tmdb = normalizeTmdbLanguage(language);
+  const map: Record<string, string> = {
+    'en-US': 'en',
+    'zh-CN': 'zh',
+    'hi-IN': 'hi',
+    'es-ES': 'es',
+    'fr-FR': 'fr',
+    'de-DE': 'de',
+    'ja-JP': 'ja',
+    'ko-KR': 'ko',
+    'pt-BR': 'pt',
+    'ru-RU': 'ru',
+    'ar-SA': 'ar',
+  };
+  return map[tmdb] || 'en';
+}
