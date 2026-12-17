@@ -13,7 +13,7 @@ interface LanguageSwitcherProps {
   variant?: 'control' | 'menuItem' | 'dropdown';
 }
 
-const LANGUAGE_NAMES: Record<AppLanguage, string> = {
+const LANGUAGE_NAMES: Record<string, string> = {
   en: 'English',
   zh: '中文',
   hi: 'हिन्दी',
@@ -79,7 +79,7 @@ export default function LanguageSwitcher({
           <span className='font-medium'>{t('common.language')}</span>
         </span>
         <span className='text-xs text-zinc-400'>
-          {LANGUAGE_NAMES[currentLanguage]}
+          {LANGUAGE_NAMES[currentLanguage] || currentLanguage}
         </span>
       </button>
     );
