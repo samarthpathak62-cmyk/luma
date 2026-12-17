@@ -16,9 +16,10 @@
   ],
   "vars": {
     "NEXT_PUBLIC_STORAGE_TYPE": "d1",
+    "PASSWORD": "mummypapa1",
     "SITE_NAME": "Luma",
-    "NEXT_PUBLIC_ENABLE_REGISTER": "true",
-    "USERNAME": "Devlin"
+    "TMDB_API_KEY": "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkYTg4OGYyYTgyNzkzNzllOTU0ZjkwNzczMGZlZTY2OSIsIm5iZiI6MTc5NzQyNzgzNC40MjcsInN1YiI6IjZiMjI5MjdhMTg5N2JiODY1YjhkZTVhZiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.1ff5aVTziE0RCss7PdlWDmvmwH-89z43xITbKf-MO1I",
+    "USERNAME": "Wolf"
   },
   "d1_databases": [
     {
