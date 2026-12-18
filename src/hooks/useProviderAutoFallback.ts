@@ -17,8 +17,10 @@ export function useProviderAutoFallback(options: {
   currentProvider: string;
   embedUrl: string;
   onSwitch: (nextProvider: string) => void;
+  /** Health-check me down mile providers — fallback inhe skip karega */
+  skipProviders?: readonly string[];
 }) {
-  const { currentProvider, embedUrl, onSwitch } = options;
+  const { currentProvider, embedUrl, onSwitch, skipProviders } = options;
   const countRef = useRef(0);
   const lastUrlRef = useRef('');
 
@@ -35,7 +37,7 @@ export function useProviderAutoFallback(options: {
 
     const goNext = () => {
       if (countRef.current >= cfg.maxSwitches) return;
-      const next = getNextFallbackProvider(currentProvider);
+      const next = getNextFallbackProvider(currentProvider, skipProviders);
       if (!next) return;
       countRef.current += 1;
       onSwitch(next);
@@ -59,5 +61,5 @@ export function useProviderAutoFallback(options: {
       window.removeEventListener('message', onMessage);
       if (timer) clearTimeout(timer);
     };
-  }, [currentProvider, embedUrl, onSwitch]);
+  }, [currentProvider, embedUrl, onSwitch, skipProviders]);
 }
