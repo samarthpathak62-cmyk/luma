@@ -29,6 +29,7 @@ interface SiteConfig {
   SiteName: string;
   Announcement: string;
   SiteInterfaceCacheTime: number;
+  DiscordInviteUrl?: string;
 }
 
 
@@ -589,6 +590,7 @@ const SiteConfigComponent = ({ config }: { config: AdminConfig | null }) => {
     SiteName: '',
     Announcement: '',
     SiteInterfaceCacheTime: 7200,
+    DiscordInviteUrl: '',
   });
   // 淇濆瓨鐘舵€?
   const [saving, setSaving] = useState(false);
@@ -731,6 +733,29 @@ const SiteConfigComponent = ({ config }: { config: AdminConfig | null }) => {
             setSiteSettings((prev) => ({
               ...prev,
               SiteInterfaceCacheTime: Number(e.target.value),
+            }))
+          }
+          className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+        />
+      </div>
+
+      {/* Discord invite link */}
+      <div>
+        <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
+          Discord Invite Link
+          <span className='ml-2 text-xs text-gray-500 dark:text-gray-400'>
+            (e.g. https://discord.gg/abcd123 — leave empty to hide the Join
+            Discord button)
+          </span>
+        </label>
+        <input
+          type='url'
+          placeholder='https://discord.gg/your-invite'
+          value={siteSettings.DiscordInviteUrl || ''}
+          onChange={(e) =>
+            setSiteSettings((prev) => ({
+              ...prev,
+              DiscordInviteUrl: e.target.value,
             }))
           }
           className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
