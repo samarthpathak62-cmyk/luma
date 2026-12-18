@@ -16,6 +16,7 @@
   ],
   "vars": {
     "NEXT_PUBLIC_STORAGE_TYPE": "d1",
+    "NEXT_PUBLIC_SITE_URL": "https://luma.long-leaf-e1d3.workers.dev",
     "SITE_NAME": "Luma",
     "USERNAME": "Wolf"
   },
