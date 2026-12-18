@@ -21,7 +21,14 @@ import {
   Zap,
 } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Fragment,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -2541,53 +2548,81 @@ function PlayPageClient() {
                           </div>
                         </div>
                       ) : null}
-                      {sortedProviders.map((provider) => (
-                        <button
-                          key={provider.id}
-                          type='button'
-                          role='menuitemradio'
-                          aria-checked={provider.id === playerProvider}
-                          onClick={() => {
-                            setSourceMenuOpen(false);
-                            if (provider.id !== playerProvider)
-                              void switchTmdbPlayback({
-                                provider: provider.id,
-                              });
-                          }}
-                          className={`ui-glass-row flex min-h-10 w-full items-center justify-between px-3 py-2 text-left text-sm ${provider.id === playerProvider ? 'ui-glass-control-active ui-token-text-strong' : 'ui-token-text-secondary'}`}
-                        >
-                          <span>
-                            <span className='block'>
-                              {provider.label}
-                              {providerHealth[provider.id] ? (
-                                <span
-                                  title={providerHealth[provider.id].status}
-                                  className={`ml-2 inline-block h-2 w-2 rounded-full ${providerHealth[provider.id].status === 'up' ? 'bg-green-500' : providerHealth[provider.id].status === 'slow' ? 'bg-yellow-500' : 'bg-red-500'}`}
-                                />
+                      {audioLang !== 'auto' ? (
+                        <p className='ui-token-text-subtle px-3 pb-1 text-[11px] leading-snug'>
+                          Agar {AUDIO_LANGUAGE_LABELS[audioLang] || audioLang}{' '}
+                          audio na aaye to player ke ⚙ Settings → Audio mein
+                          track chuno, ya neeche dusra server try karo.
+                        </p>
+                      ) : null}
+                      {sortedProviders.map((provider, index) => (
+                        <Fragment key={provider.id}>
+                          {audioLang !== 'auto' &&
+                          (index === 0 ||
+                            providerSupportsAudioLanguage(
+                              sortedProviders[index - 1],
+                              audioLang,
+                            ) !==
+                              providerSupportsAudioLanguage(
+                                provider,
+                                audioLang,
+                              )) ? (
+                            <p className='ui-token-text-subtle px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide'>
+                              {providerSupportsAudioLanguage(
+                                provider,
+                                audioLang,
+                              )
+                                ? `${AUDIO_LANGUAGE_LABELS[audioLang] || audioLang} servers`
+                                : 'Other servers (original audio)'}
+                            </p>
+                          ) : null}
+                          <button
+                            type='button'
+                            role='menuitemradio'
+                            aria-checked={provider.id === playerProvider}
+                            onClick={() => {
+                              setSourceMenuOpen(false);
+                              if (provider.id !== playerProvider)
+                                void switchTmdbPlayback({
+                                  provider: provider.id,
+                                });
+                            }}
+                            className={`ui-glass-row flex min-h-10 w-full items-center justify-between px-3 py-2 text-left text-sm ${provider.id === playerProvider ? 'ui-glass-control-active ui-token-text-strong' : 'ui-token-text-secondary'}`}
+                          >
+                            <span>
+                              <span className='block'>
+                                {provider.label}
+                                {providerHealth[provider.id] ? (
+                                  <span
+                                    title={providerHealth[provider.id].status}
+                                    className={`ml-2 inline-block h-2 w-2 rounded-full ${providerHealth[provider.id].status === 'up' ? 'bg-green-500' : providerHealth[provider.id].status === 'slow' ? 'bg-yellow-500' : 'bg-red-500'}`}
+                                  />
+                                ) : null}
+                              </span>
+                              {provider.languages &&
+                              provider.languages.length ? (
+                                <span className='ui-token-text-subtle block text-xs'>
+                                  {provider.languages
+                                    .map((l) => AUDIO_LANGUAGE_LABELS[l] || l)
+                                    .join(' · ')}
+                                </span>
+                              ) : null}
+                              {provider.badge ? (
+                                <span className='ui-token-text-subtle block text-xs'>
+                                  {provider.badge}
+                                </span>
+                              ) : null}
+                              {provider.allowsAdvertisingNavigation ? (
+                                <span className='ui-token-text-subtle block text-xs'>
+                                  {t('play.sourceMayShowAds')}
+                                </span>
                               ) : null}
                             </span>
-                            {provider.languages && provider.languages.length ? (
-                              <span className='ui-token-text-subtle block text-xs'>
-                                {provider.languages
-                                  .map((l) => AUDIO_LANGUAGE_LABELS[l] || l)
-                                  .join(' · ')}
-                              </span>
+                            {provider.id === playerProvider ? (
+                              <Check className='h-4 w-4' />
                             ) : null}
-                            {provider.badge ? (
-                              <span className='ui-token-text-subtle block text-xs'>
-                                {provider.badge}
-                              </span>
-                            ) : null}
-                            {provider.allowsAdvertisingNavigation ? (
-                              <span className='ui-token-text-subtle block text-xs'>
-                                {t('play.sourceMayShowAds')}
-                              </span>
-                            ) : null}
-                          </span>
-                          {provider.id === playerProvider ? (
-                            <Check className='h-4 w-4' />
-                          ) : null}
-                        </button>
+                          </button>
+                        </Fragment>
                       ))}
                     </div>
                   ) : null}
