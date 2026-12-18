@@ -1,7 +1,7 @@
 'use client';
 
-import { Languages, Check } from 'lucide-react';
-import { useCallback, useState, useRef, useEffect } from 'react';
+import { Check, Languages } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { persistLanguage } from '@/i18n/client';
@@ -36,11 +36,11 @@ export default function LanguageSwitcher({
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const currentLanguage: AppLanguage = (supportedLanguages.includes(
-    i18n.language as AppLanguage
-  )
-    ? i18n.language
-    : 'en') as AppLanguage;
+  const currentLanguage: AppLanguage = (
+    supportedLanguages.includes(i18n.language as AppLanguage)
+      ? i18n.language
+      : 'en'
+  ) as AppLanguage;
 
   const changeLanguage = useCallback(
     (lang: AppLanguage) => {
@@ -48,7 +48,7 @@ export default function LanguageSwitcher({
       persistLanguage(lang);
       setOpen(false);
     },
-    [i18n]
+    [i18n],
   );
 
   useEffect(() => {
