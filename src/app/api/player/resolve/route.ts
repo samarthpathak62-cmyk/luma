@@ -169,6 +169,7 @@ export async function GET(request: Request) {
       episode,
       accentColor: searchParams.get('color') || '557efc',
       subtitleLang,
+      audioLang: searchParams.get('audioLang'),
     });
 
     return NextResponse.json(
