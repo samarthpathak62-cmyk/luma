@@ -3,6 +3,8 @@ export interface AdminConfig {
     SiteName: string;
     Announcement: string;
     SiteInterfaceCacheTime: number;
+    /** Discord invite link — editable from Admin panel */
+    DiscordInviteUrl?: string;
   };
   UserConfig: {
     AllowRegister: boolean;

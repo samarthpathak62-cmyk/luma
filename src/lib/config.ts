@@ -18,6 +18,7 @@ function getDefaultSiteConfig(): AdminConfig['SiteConfig'] {
     SiteName: process.env.SITE_NAME || 'Luma',
     Announcement: process.env.ANNOUNCEMENT || DEFAULT_ANNOUNCEMENT,
     SiteInterfaceCacheTime: fileConfig.cache_time || 7200,
+    DiscordInviteUrl: process.env.DISCORD_INVITE_URL || '',
   };
 }
 
