@@ -1,6 +1,8 @@
 import BackToTop from './BackToTop';
+import BrandMark from './BrandMark';
 import DesktopTopHistory from './DesktopTopHistory';
 import DesktopTopSearch from './DesktopTopSearch';
+import DiscordJoinButton from './DiscordJoinButton';
 import MobileNavController from './MobileNavController';
 import Sidebar from './Sidebar';
 import { UserMenu } from './UserMenu';
@@ -37,6 +39,12 @@ const PageLayout = ({
         </div>
 
         <div className='relative min-w-0 flex-1 transition-all duration-300'>
+          {isHomePage ? (
+            <div className='absolute left-5 top-3.5 z-[700] hidden md:block'>
+              <BrandMark />
+            </div>
+          ) : null}
+
           <div className='absolute right-4 top-4 z-[700] hidden md:flex items-center gap-2 [&>*]:m-0'>
             {showDesktopTopSearch ? (
               <>
@@ -48,6 +56,9 @@ const PageLayout = ({
                 </div>
               </>
             ) : null}
+            <div className='shrink-0'>
+              <DiscordJoinButton variant='icon' />
+            </div>
             <div className='shrink-0'>
               <UserMenu />
             </div>

@@ -40,7 +40,7 @@ export function useDiscordInvite(): string {
 }
 
 interface DiscordJoinButtonProps {
-  variant?: 'button' | 'menuItem' | 'link';
+  variant?: 'button' | 'menuItem' | 'link' | 'icon';
   className?: string;
   onClick?: () => void;
 }
@@ -71,6 +71,22 @@ export default function DiscordJoinButton({
       >
         <FaDiscord className='h-3.5 w-3.5 text-[#5865F2]' />
         <span className='font-medium'>Join Discord</span>
+      </a>
+    );
+  }
+
+  if (variant === 'icon') {
+    return (
+      <a
+        {...common}
+        aria-label='Join Discord'
+        title='Join Discord'
+        className={cn(
+          'flex h-10 w-10 items-center justify-center rounded-full bg-[#5865F2] text-white shadow-lg shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4752c4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70',
+          className,
+        )}
+      >
+        <FaDiscord className='h-5 w-5' />
       </a>
     );
   }

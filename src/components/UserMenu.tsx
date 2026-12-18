@@ -12,7 +12,6 @@ import { useTranslation } from 'react-i18next';
 import { getAuthInfoFromBrowserCookie } from '@/lib/auth';
 import { checkForUpdates, UpdateStatus } from '@/lib/version';
 
-import DiscordJoinButton from '@/components/DiscordJoinButton';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 interface AuthInfo {
@@ -340,8 +339,8 @@ export const UserMenu: React.FC<UserMenuProps> = ({
                   (authInfo?.role || 'user') === 'owner'
                     ? 'bg-amber-500/20 text-amber-200 ring-1 ring-amber-300/30'
                     : (authInfo?.role || 'user') === 'admin'
-                    ? 'bg-blue-500/20 text-blue-200 ring-1 ring-blue-300/30'
-                    : 'bg-zinc-600/40 text-zinc-200 ring-1 ring-zinc-500/40'
+                      ? 'bg-blue-500/20 text-blue-200 ring-1 ring-blue-300/30'
+                      : 'bg-zinc-600/40 text-zinc-200 ring-1 ring-zinc-500/40'
                 }`}
               >
                 {getRoleText(authInfo?.role || 'user')}
@@ -362,8 +361,6 @@ export const UserMenu: React.FC<UserMenuProps> = ({
         {/* 菜单项 */}
         <div className='pt-1'>
           <LanguageSwitcher variant='menuItem' />
-
-          <DiscordJoinButton variant='menuItem' />
 
           {/* 管理面板按钮 */}
           {showAdminPanel && (
@@ -522,7 +519,7 @@ export const UserMenu: React.FC<UserMenuProps> = ({
       {mounted &&
         createPortal(
           <AnimatePresence>{isOpen ? menuPanel : null}</AnimatePresence>,
-          document.body
+          document.body,
         )}
 
       {/* 使用 Portal 将修改密码面板渲染到 document.body */}

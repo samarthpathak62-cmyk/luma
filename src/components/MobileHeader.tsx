@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { BackButton } from './BackButton';
+import BrandMark from './BrandMark';
+import DiscordJoinButton from './DiscordJoinButton';
 import { UserMenu } from './UserMenu';
 
 interface MobileHeaderProps {
@@ -111,6 +113,11 @@ const MobileHeader = ({
         }`}
       >
         <div className='relative flex h-full items-center justify-between'>
+          {isHomePage ? (
+            <div className='pointer-events-none absolute inset-x-0 flex justify-center'>
+              <BrandMark className='pointer-events-auto [&_img]:h-7' />
+            </div>
+          ) : null}
           <div className='flex items-center'>
             {onMenuToggle && showBackButton ? (
               <div className='ui-glass-pill flex h-11 items-center overflow-hidden'>
@@ -168,6 +175,11 @@ const MobileHeader = ({
                 <div className='ui-glass-divider h-5 w-px' />
               </>
             ) : null}
+            <DiscordJoinButton
+              variant='icon'
+              className='h-8 w-8 mx-1.5 [&_svg]:h-4 [&_svg]:w-4'
+            />
+            <div className='ui-glass-divider h-5 w-px' />
             <UserMenu
               avatarSize='compact'
               triggerClassName='m-0 flex h-full w-11 items-center justify-center border-0 bg-transparent text-zinc-200 shadow-none transition-colors hover:text-white'
