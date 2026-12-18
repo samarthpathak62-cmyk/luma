@@ -35,17 +35,20 @@ import {
   savePlayRecord,
   subscribeToDataUpdates,
 } from '@/lib/db.client';
+import { AUDIO_LANGUAGE_LABELS } from '@/lib/providers.config';
 import { buildTmdbDetailPageUrl } from '@/lib/tmdb-detail-url';
 import { getSubtitleLanguageCode } from '@/lib/tmdb-language';
 import {
   type TmdbPlayerMediaType,
   type TmdbPlayerProvider,
   buildTmdbPlayerPageUrl,
+  getAvailableAudioLanguages,
   getTmdbPlayerSandbox,
   normalizePositiveInteger,
   normalizeTmdbId,
   normalizeTmdbPlayerMediaType,
   normalizeTmdbPlayerProvider,
+  providerSupportsAudioLanguage,
   TMDB_PLAYER_PROVIDERS,
 } from '@/lib/tmdb-player-sources';
 import { SearchResult } from '@/lib/types';
@@ -388,6 +391,10 @@ function PlayPageClient() {
   const [currentSeason, setCurrentSeason] = useState(initialTmdbSeason);
   const [playerProvider, setPlayerProvider] = useState(initialTmdbProvider);
   const [playerEmbedUrl, setPlayerEmbedUrl] = useState('');
+  const [audioLang, setAudioLang] = useState('auto');
+  const [providerHealth, setProviderHealth] = useState<
+    Record<string, { status: 'up' | 'slow' | 'down'; ms: number | null }>
+  >({});
   const [tmdbEpisodes, setTmdbEpisodes] = useState<TmdbEpisodeItem[]>([]);
   const [tmdbEpisodesFailed, setTmdbEpisodesFailed] = useState(false);
   const [tmdbEpisodesLoading, setTmdbEpisodesLoading] = useState(false);
@@ -541,6 +548,7 @@ function PlayPageClient() {
   const tmdbMediaTypeRef = useRef(tmdbMediaType);
   const currentSeasonRef = useRef(currentSeason);
   const playerProviderRef = useRef(playerProvider);
+  const audioLangRef = useRef('auto');
   const playerEmbedUrlRef = useRef(playerEmbedUrl);
   const tmdbEmbedIframeRef = useRef<HTMLIFrameElement | null>(null);
   const tmdbEmbedProgressRef = useRef<TmdbEmbedProgressState | null>(null);
@@ -560,6 +568,7 @@ function PlayPageClient() {
     tmdbMediaTypeRef.current = tmdbMediaType;
     currentSeasonRef.current = currentSeason;
     playerProviderRef.current = playerProvider;
+    audioLangRef.current = audioLang;
     playerEmbedUrlRef.current = playerEmbedUrl;
   }, [
     currentSource,
@@ -782,6 +791,7 @@ function PlayPageClient() {
       provider: normalizeTmdbPlayerProvider(input.provider),
       tmdbLanguage: getCurrentTmdbLanguage(),
       subtitleLang: getSubtitleLanguageCode(),
+      audioLang: audioLangRef.current,
     });
 
     if (input.mediaType === 'tv') {
@@ -1248,10 +1258,76 @@ function PlayPageClient() {
     }
   };
 
+  const downProviders = Object.entries(providerHealth)
+    .filter(([, h]) => h.status === 'down')
+    .map(([id]) => id);
+
   useProviderAutoFallback({
     currentProvider: playerProvider,
     embedUrl: playerEmbedUrl,
     onSwitch: (next) => void switchTmdbPlayback({ provider: next }),
+    skipProviders: downProviders,
+  });
+
+  // Saved audio language restore
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('luma_audio_lang');
+      if (saved) {
+        audioLangRef.current = saved;
+        setAudioLang(saved);
+      }
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+
+  // Server health (cached server-side for 5 min)
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/player/health')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!cancelled && data?.results) setProviderHealth(data.results);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleAudioLangChange = (lang: string) => {
+    setAudioLang(lang);
+    audioLangRef.current = lang;
+    try {
+      localStorage.setItem('luma_audio_lang', lang);
+    } catch {
+      /* storage unavailable */
+    }
+    setSourceMenuOpen(false);
+    const current = TMDB_PLAYER_PROVIDERS.find(
+      (p) => p.id === playerProviderRef.current,
+    );
+    if (current && providerSupportsAudioLanguage(current, lang)) {
+      // Same server may accept an audio param — re-resolve so the URL updates.
+      void switchTmdbPlayback({ provider: current.id });
+      return;
+    }
+    const next = TMDB_PLAYER_PROVIDERS.find(
+      (p) =>
+        providerSupportsAudioLanguage(p, lang) &&
+        providerHealth[p.id]?.status !== 'down',
+    );
+    if (next) void switchTmdbPlayback({ provider: next.id });
+  };
+
+  const audioLanguageOptions = getAvailableAudioLanguages();
+  const sortedProviders = [...TMDB_PLAYER_PROVIDERS].sort((a, b) => {
+    const rank = (p: TmdbPlayerProvider) =>
+      (providerSupportsAudioLanguage(p, audioLang) && audioLang !== 'auto'
+        ? 0
+        : 2) + (providerHealth[p.id]?.status === 'down' ? 1 : 0);
+    return rank(a) - rank(b);
   });
 
   const resolveTmdbDetailForCurrent = useCallback(
@@ -2444,7 +2520,28 @@ function PlayPageClient() {
                       <p className='ui-token-text-subtle px-3 py-1 text-xs'>
                         {t('play.selectSource')}
                       </p>
-                      {TMDB_PLAYER_PROVIDERS.map((provider) => (
+                      {audioLanguageOptions.length > 0 ? (
+                        <div className='px-3 pb-2'>
+                          <p className='ui-token-text-subtle pb-1 text-xs'>
+                            Audio language
+                          </p>
+                          <div className='flex flex-wrap gap-1'>
+                            {['auto', ...audioLanguageOptions].map((lang) => (
+                              <button
+                                key={lang}
+                                type='button'
+                                onClick={() => handleAudioLangChange(lang)}
+                                className={`ui-glass-row rounded-full px-2 py-1 text-xs ${audioLang === lang ? 'ui-glass-control-active ui-token-text-strong' : 'ui-token-text-secondary'}`}
+                              >
+                                {lang === 'auto'
+                                  ? 'Auto'
+                                  : AUDIO_LANGUAGE_LABELS[lang] || lang}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+                      {sortedProviders.map((provider) => (
                         <button
                           key={provider.id}
                           type='button'
@@ -2460,7 +2557,22 @@ function PlayPageClient() {
                           className={`ui-glass-row flex min-h-10 w-full items-center justify-between px-3 py-2 text-left text-sm ${provider.id === playerProvider ? 'ui-glass-control-active ui-token-text-strong' : 'ui-token-text-secondary'}`}
                         >
                           <span>
-                            <span className='block'>{provider.label}</span>
+                            <span className='block'>
+                              {provider.label}
+                              {providerHealth[provider.id] ? (
+                                <span
+                                  title={providerHealth[provider.id].status}
+                                  className={`ml-2 inline-block h-2 w-2 rounded-full ${providerHealth[provider.id].status === 'up' ? 'bg-green-500' : providerHealth[provider.id].status === 'slow' ? 'bg-yellow-500' : 'bg-red-500'}`}
+                                />
+                              ) : null}
+                            </span>
+                            {provider.languages && provider.languages.length ? (
+                              <span className='ui-token-text-subtle block text-xs'>
+                                {provider.languages
+                                  .map((l) => AUDIO_LANGUAGE_LABELS[l] || l)
+                                  .join(' · ')}
+                              </span>
+                            ) : null}
                             {provider.badge ? (
                               <span className='ui-token-text-subtle block text-xs'>
                                 {provider.badge}
