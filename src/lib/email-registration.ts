@@ -53,7 +53,7 @@ export function getPublicSiteUrl(req: Request): string {
 
 export function createRegistrationVerifyUrl(
   req: Request,
-  token: string
+  token: string,
 ): string {
   const url = new URL('/api/register/confirm', getPublicSiteUrl(req));
   url.searchParams.set('token', token);
@@ -69,7 +69,7 @@ export function generateRegistrationToken(): string {
 export async function sha256Hex(value: string): Promise<string> {
   const digest = await crypto.subtle.digest(
     'SHA-256',
-    new TextEncoder().encode(value)
+    new TextEncoder().encode(value),
   );
 
   return Array.from(new Uint8Array(digest))
@@ -118,7 +118,7 @@ async function createRegistrationEmailHtml({
         logoUrl,
         url: verifyUrl,
         username,
-      })
+      }),
     );
   } catch (error) {
     // eslint-disable-next-line no-console -- Server-side delivery diagnostics.
@@ -127,30 +127,81 @@ async function createRegistrationEmailHtml({
   }
 }
 
+async function sendViaBrevo({
+  apiKey,
+  siteName,
+  email,
+  html,
+  text,
+}: {
+  apiKey: string;
+  siteName: string;
+  email: string;
+  html: string;
+  text: string;
+}): Promise<void> {
+  const senderEmail = process.env.BREVO_SENDER_EMAIL;
+
+  if (!senderEmail) {
+    // eslint-disable-next-line no-console -- Identify missing service configuration.
+    console.error('Registration email is missing BREVO_SENDER_EMAIL');
+    throw new Error('Email service is not configured');
+  }
+
+  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      'api-key': apiKey,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      sender: { name: siteName, email: senderEmail },
+      to: [{ email }],
+      subject: `Confirm your ${siteName} account`,
+      textContent: text,
+      htmlContent: html,
+    }),
+  });
+
+  if (!response.ok) {
+    // eslint-disable-next-line no-console -- Server-side delivery diagnostics.
+    console.error('Brevo email failed:', response.status);
+    throw new Error('Failed to send confirmation email');
+  }
+}
+
 export async function sendRegistrationEmail({
   email,
   username,
   verifyUrl,
 }: RegistrationEmailInput): Promise<void> {
+  const brevoKey = process.env.BREVO_API_KEY;
   const resendKey = process.env.AUTH_RESEND_KEY || process.env.RESEND_API_KEY;
 
-  if (!resendKey) {
+  if (!brevoKey && !resendKey) {
     // eslint-disable-next-line no-console -- Identify missing service configuration.
     console.error(
-      'Registration email is missing AUTH_RESEND_KEY/RESEND_API_KEY'
+      'Registration email is missing BREVO_API_KEY or AUTH_RESEND_KEY/RESEND_API_KEY',
     );
     throw new Error('Email service is not configured');
   }
 
   const siteName = process.env.SITE_NAME || 'Luma';
-  const from =
-    process.env.RESEND_FROM_EMAIL || `${siteName} <onboarding@resend.dev>`;
   const html = await createRegistrationEmailHtml({
     siteName,
     username,
     verifyUrl,
   });
   const text = createRegistrationEmailText({ siteName, username, verifyUrl });
+
+  if (brevoKey) {
+    await sendViaBrevo({ apiKey: brevoKey, siteName, email, html, text });
+    return;
+  }
+
+  const from =
+    process.env.RESEND_FROM_EMAIL || `${siteName} <onboarding@resend.dev>`;
 
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
