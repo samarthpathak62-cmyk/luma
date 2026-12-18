@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { getAuthInfoFromBrowserCookie } from '@/lib/auth';
 import { checkForUpdates, UpdateStatus } from '@/lib/version';
 
+import DiscordJoinButton from '@/components/DiscordJoinButton';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 interface AuthInfo {
@@ -361,6 +362,8 @@ export const UserMenu: React.FC<UserMenuProps> = ({
         {/* 菜单项 */}
         <div className='pt-1'>
           <LanguageSwitcher variant='menuItem' />
+
+          <DiscordJoinButton variant='menuItem' />
 
           {/* 管理面板按钮 */}
           {showAdminPanel && (

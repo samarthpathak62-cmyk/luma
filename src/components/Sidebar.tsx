@@ -28,6 +28,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useWarpRouteTransition } from '@/hooks/useWarpRouteTransition';
 
+import DiscordJoinButton from '@/components/DiscordJoinButton';
 import GitHubStarButton from '@/components/GitHubStarButton';
 import WarpLoadingOverlay from '@/components/WarpLoadingOverlay';
 
@@ -366,6 +367,7 @@ const Sidebar = ({
                   onClick={collapseSidebar}
                   className='mt-2'
                 />
+                <DiscordJoinButton onClick={collapseSidebar} className='mt-2' />
               </motion.div>
             ) : null}
           </AnimatePresence>
