@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getAuthInfoFromCookie } from '@/lib/auth';
 import { getConfig } from '@/lib/config';
 import { getStorage } from '@/lib/db';
+import { normalizeDiscordInvite } from '@/lib/discord';
 
 export async function POST(request: NextRequest) {
   const storageType = process.env.NEXT_PUBLIC_STORAGE_TYPE || 'localstorage';
@@ -22,11 +23,21 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { SiteName, Announcement, SiteInterfaceCacheTime } = body as {
-      SiteName: string;
-      Announcement: string;
-      SiteInterfaceCacheTime: number;
-    };
+    const { SiteName, Announcement, SiteInterfaceCacheTime, DiscordInviteUrl } =
+      body as {
+        SiteName: string;
+        Announcement: string;
+        SiteInterfaceCacheTime: number;
+        DiscordInviteUrl?: string;
+      };
+
+    const discordInvite = normalizeDiscordInvite(DiscordInviteUrl);
+    if (discordInvite === null) {
+      return NextResponse.json(
+        { error: 'Invalid Discord invite link (use https://discord.gg/xxxx)' },
+        { status: 400 }
+      );
+    }
 
     if (
       typeof SiteName !== 'string' ||
@@ -59,6 +70,7 @@ export async function POST(request: NextRequest) {
       SiteName,
       Announcement,
       SiteInterfaceCacheTime,
+      DiscordInviteUrl: discordInvite,
     };
 
     if (storage && typeof (storage as any).setAdminConfig === 'function') {
