@@ -15,7 +15,7 @@ describe('TMDB player path parameters', () => {
       '/embed/movie/550',
       '/embed/tv/63247/2/1',
     ],
-    ['vidfast', 'https://vidfast.vc', '/movie/550', '/tv/63247/2/1'],
+    ['vidfast', 'https://player.vidfast.vc', '/movie/550', '/tv/63247/2/1'],
     ['vidsrc-wtf', 'https://vidsrc.wtf', '/1/movie/550', '/1/tv/63247/2/1'],
   ])(
     'builds fixed movie and episode endpoints for %s',
