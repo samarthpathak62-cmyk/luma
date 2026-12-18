@@ -24,7 +24,7 @@ type AuthMode = 'login' | 'register';
 
 const GrainGradient = dynamic(
   () => import('@paper-design/shaders-react').then((mod) => mod.GrainGradient),
-  { ssr: false }
+  { ssr: false },
 );
 
 function VersionDisplay() {
@@ -62,8 +62,8 @@ function VersionDisplay() {
             updateStatus === UpdateStatus.HAS_UPDATE
               ? 'text-yellow-300'
               : updateStatus === UpdateStatus.NO_UPDATE
-              ? 'text-blue-300'
-              : ''
+                ? 'text-blue-300'
+                : ''
           }`}
         >
           {updateStatus === UpdateStatus.HAS_UPDATE && (
@@ -108,6 +108,18 @@ function GrainGradientBackdrop() {
 
   return (
     <div className='pointer-events-none absolute inset-0 overflow-hidden bg-black'>
+      {/* Optional: public/login-bg.jpg (home screen screenshot). Missing file => hidden. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src='/login-bg.jpg'
+        alt=''
+        aria-hidden='true'
+        onError={(e) => {
+          e.currentTarget.style.display = 'none';
+        }}
+        className='absolute inset-0 z-[1] h-full w-full scale-105 object-cover opacity-45 blur-[3px]'
+      />
+      <div className='absolute inset-0 z-[2] bg-gradient-to-b from-black/50 via-black/30 to-black/70' />
       <GrainGradient
         width={size.width}
         height={size.height}
@@ -136,7 +148,7 @@ function LoginPageClient() {
   const [success, setSuccess] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [runtimeConfig, setRuntimeConfig] = useState<RuntimeConfig | null>(
-    null
+    null,
   );
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileKey, setTurnstileKey] = useState(0);
@@ -179,10 +191,10 @@ function LoginPageClient() {
       reason === 'exists'
         ? t('auth.usernameOrEmailExists')
         : reason === 'email-provider'
-        ? t('auth.emailProviderNotAllowed')
-        : reason === 'server'
-        ? t('auth.confirmationFailed')
-        : t('auth.confirmationInvalid')
+          ? t('auth.emailProviderNotAllowed')
+          : reason === 'server'
+            ? t('auth.confirmationFailed')
+            : t('auth.confirmationInvalid'),
     );
   }, [searchParams, t]);
 
@@ -303,7 +315,7 @@ function LoginPageClient() {
         setError(
           data.code === 'EMAIL_PROVIDER_NOT_ALLOWED'
             ? t('auth.emailProviderNotAllowed')
-            : data.error ?? t('auth.serverError')
+            : (data.error ?? t('auth.serverError')),
         );
         resetTurnstile();
       }
@@ -448,8 +460,8 @@ function LoginPageClient() {
                 ? t('auth.signingIn')
                 : t('auth.signingUp')
               : authMode === 'login'
-              ? t('auth.signIn')
-              : t('auth.signUp')}
+                ? t('auth.signIn')
+                : t('auth.signUp')}
           </button>
 
           {canShowRegister && (
