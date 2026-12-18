@@ -29,10 +29,39 @@ export interface ProviderConfigEntry {
   /** '#' ya '' — VidLink/Viduki bina '#' ke hex maangte hain */
   colorPrefix?: string;
   subtitleLangParam?: string;
+  /**
+   * Audio languages (ISO 639-1) jo ye provider offer karta hai — APNE TEST KE BAAD bharo.
+   * Khali chhodo to provider "Auto / Original audio" maana jayega.
+   */
+  languages?: string[];
+  /** Agar provider URL query se audio language leta hai (docs me dekho), uska param naam */
+  audioLangParam?: string;
   sandbox: 'open' | 'restricted';
   badge?: string;
   notes?: string;
 }
+
+/** Audio language selector ke labels. Naya language chahiye to yahan add karo. */
+export const AUDIO_LANGUAGE_LABELS: Record<string, string> = {
+  en: 'English',
+  hi: 'Hindi',
+  ta: 'Tamil',
+  te: 'Telugu',
+  ml: 'Malayalam',
+  kn: 'Kannada',
+  bn: 'Bengali',
+  mr: 'Marathi',
+  pa: 'Punjabi',
+  ja: 'Japanese',
+  ko: 'Korean',
+  es: 'Spanish',
+  fr: 'French',
+  de: 'German',
+  pt: 'Portuguese',
+  ru: 'Russian',
+  ar: 'Arabic',
+  zh: 'Chinese',
+};
 
 /** Unknown / retired provider id aane par yahi safe default use hoga */
 export const DEFAULT_PROVIDER_ID = 'cinesrc';
@@ -53,13 +82,16 @@ export const PROVIDER_CONFIG: ProviderConfigEntry[] = [
     id: 'viduki-lang',
     label: 'Viduki',
     badge: '🌐 Multi-Language',
+    // Aapke notes ke hisaab se (Hindi/Tamil/Telugu) — khud test karke confirm karo
+    languages: ['en', 'hi', 'ta', 'te'],
     enabled: true,
     movie: 'https://www.viduki.net/2/movie/{id}',
     tv: 'https://www.viduki.net/2/tv/{id}/{s}/{e}',
     colorParam: 'color',
     colorPrefix: '',
     sandbox: 'open',
-    notes: 'Official API 2 = multi-language engine. OpenSubtitles search built-in.',
+    notes:
+      'Official API 2 = multi-language engine. OpenSubtitles search built-in.',
   },
   {
     id: 'vidsrc-buzz',
@@ -70,7 +102,8 @@ export const PROVIDER_CONFIG: ProviderConfigEntry[] = [
     tv: 'https://vidsrc.buzz/embed/tv/{id}/{s}/{e}',
     params: { autoplay: 'true' },
     sandbox: 'open',
-    notes: 'Docs: sandbox attribute lagaya to player refuse karega. IMDb id bhi chalta hai.',
+    notes:
+      'Docs: sandbox attribute lagaya to player refuse karega. IMDb id bhi chalta hai.',
   },
   {
     id: 'vidfast',
@@ -82,7 +115,8 @@ export const PROVIDER_CONFIG: ProviderConfigEntry[] = [
     params: { autoPlay: 'true', autoNext: 'false' },
     subtitleLangParam: 'sub',
     sandbox: 'open',
-    notes: 'Dec 2026: player host = player.vidfast.vc (purana vidfast.vc dashboard hai).',
+    notes:
+      'Dec 2026: player host = player.vidfast.vc (purana vidfast.vc dashboard hai).',
   },
   {
     id: 'vidlink-pro',
@@ -91,11 +125,17 @@ export const PROVIDER_CONFIG: ProviderConfigEntry[] = [
     enabled: true,
     movie: 'https://vidlink.pro/movie/{id}',
     tv: 'https://vidlink.pro/tv/{id}/{s}/{e}',
-    params: { autoplay: 'false', nextbutton: 'true', title: 'true', poster: 'true' },
+    params: {
+      autoplay: 'false',
+      nextbutton: 'true',
+      title: 'true',
+      poster: 'true',
+    },
     colorParam: 'primaryColor',
     colorPrefix: '',
     sandbox: 'open',
-    notes: 'sub_file=<VTT url> + sub_label=<name> se apni Hindi subtitle laga sakte hain.',
+    notes:
+      'sub_file=<VTT url> + sub_label=<name> se apni Hindi subtitle laga sakte hain.',
   },
 
   // ───────────── 🎬 MULTI-SERVER (server badal ke language try karo) ─────────────
@@ -109,7 +149,8 @@ export const PROVIDER_CONFIG: ProviderConfigEntry[] = [
     colorParam: 'color',
     colorPrefix: '',
     sandbox: 'open',
-    notes: 'Sab server fail hone par postMessage "viduki:all-servers-failed" bhejta hai.',
+    notes:
+      'Sab server fail hone par postMessage "viduki:all-servers-failed" bhejta hai.',
   },
   {
     id: 'vidnest',
@@ -149,7 +190,8 @@ export const PROVIDER_CONFIG: ProviderConfigEntry[] = [
     movie: '/player/direct?tmdbId={id}&type=movie',
     tv: '/player/direct?tmdbId={id}&type=tv&season={s}&episode={e}',
     sandbox: 'restricted',
-    notes: 'Internal HLS resolver. Query param ORDER mat badalna (test isi par hai).',
+    notes:
+      'Internal HLS resolver. Query param ORDER mat badalna (test isi par hai).',
   },
   {
     id: 'cinesrc',

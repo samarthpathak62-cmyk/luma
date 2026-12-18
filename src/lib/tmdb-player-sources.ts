@@ -16,6 +16,7 @@ export interface TmdbPlayerProvider {
   label: string;
   colorParam?: string;
   subtitleLangParam?: string;
+  languages?: string[];
   defaultParams?: Record<string, string>;
   allowsAdvertisingNavigation?: boolean;
   badge?: string;
@@ -30,6 +31,7 @@ export interface TmdbProviderUrlInput {
   episode?: number | string | null;
   accentColor?: string | null;
   subtitleLang?: string | null;
+  audioLang?: string | null;
 }
 
 export interface TmdbPlayerPageUrlInput extends TmdbProviderUrlInput {
@@ -56,6 +58,7 @@ function toProvider(entry: ProviderConfigEntry): TmdbPlayerProvider {
     label: entry.label,
     colorParam: entry.colorParam,
     subtitleLangParam: entry.subtitleLangParam,
+    languages: entry.languages,
     defaultParams: entry.params,
     allowsAdvertisingNavigation: entry.sandbox === 'open',
     badge: entry.badge,
@@ -189,6 +192,16 @@ export function buildTmdbProviderUrl(input: TmdbProviderUrlInput): string {
     url.searchParams.set(entry.subtitleLangParam, subtitleLang);
   }
 
+  const audioLang = (input.audioLang || '').trim().toLowerCase();
+  if (
+    audioLang &&
+    audioLang !== 'auto' &&
+    entry.audioLangParam &&
+    /^[a-z]{2,3}$/.test(audioLang)
+  ) {
+    url.searchParams.set(entry.audioLangParam, audioLang);
+  }
+
   // Internal providers (bingr) relative path return karte hain
   return url.origin === URL_BASE_FALLBACK
     ? `${url.pathname}${url.search}`
@@ -242,11 +255,50 @@ export function getProviderFallbackChain(): TmdbPlayerProviderId[] {
 
 export function getNextFallbackProvider(
   current?: string | null,
+  skip?: ReadonlySet<string> | readonly string[],
 ): TmdbPlayerProviderId | null {
   const chain = getProviderFallbackChain();
   const cur = normalizeTmdbPlayerProvider(current);
+  const skipSet = new Set(skip || []);
   const idx = chain.indexOf(cur);
-  return chain[idx + 1] ?? null;
+  return chain.slice(idx + 1).find((id) => !skipSet.has(id)) ?? null;
+}
+
+/* ───────────────────────── audio language helpers ───────────────── */
+
+/** Config me declared audio languages ka union (menu ke chips isi se bante hain) */
+export function getAvailableAudioLanguages(): string[] {
+  const set = new Set<string>();
+  ENABLED_ENTRIES.forEach((e) =>
+    (e.languages || []).forEach((l) => set.add(l)),
+  );
+  return Array.from(set);
+}
+
+export function providerSupportsAudioLanguage(
+  provider: Pick<TmdbPlayerProvider, 'languages'>,
+  lang?: string | null,
+): boolean {
+  if (!lang || lang === 'auto') return true;
+  return (provider.languages || []).includes(lang);
+}
+
+/**
+ * Health-check ke liye sirf config se bane origins (user input kabhi nahi) —
+ * isse /api/player/health arbitrary URL fetch nahi kar sakta.
+ */
+export function getProviderHealthTargets(): { id: string; url: string }[] {
+  const targets: { id: string; url: string }[] = [];
+  ENABLED_ENTRIES.forEach((entry) => {
+    try {
+      const url = new URL(entry.movie, URL_BASE_FALLBACK);
+      if (url.origin === URL_BASE_FALLBACK) return; // internal (bingr)
+      targets.push({ id: entry.id, url: url.origin });
+    } catch {
+      /* ignore bad template */
+    }
+  });
+  return targets;
 }
 
 export function getAutoFallbackSettings() {

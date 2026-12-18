@@ -1,10 +1,13 @@
 import {
   buildTmdbPlayerPageUrl,
   buildTmdbProviderUrl,
+  getNextFallbackProvider,
+  getProviderHealthTargets,
   getTmdbPlayerSandbox,
   normalizePositiveInteger,
   normalizeTmdbId,
   normalizeTmdbPlayerProvider,
+  providerSupportsAudioLanguage,
 } from './tmdb-player-sources';
 
 describe('TMDB player path parameters', () => {
@@ -131,5 +134,34 @@ describe('TMDB player path parameters', () => {
     expect(url.searchParams.get('autoplay')).toBe('true');
     expect(url.searchParams.get('autonext')).toBe('false');
     expect(url.searchParams.has('overlay')).toBe(false);
+  });
+});
+
+describe('audio language + health helpers', () => {
+  it('skips down providers when picking the next fallback', () => {
+    const next = getNextFallbackProvider('viduki-lang');
+    expect(next).toBeTruthy();
+    expect(getNextFallbackProvider('viduki-lang', [next as string])).not.toBe(
+      next,
+    );
+  });
+
+  it('treats providers without declared languages as auto-only', () => {
+    expect(
+      providerSupportsAudioLanguage({ languages: undefined }, 'auto'),
+    ).toBe(true);
+    expect(providerSupportsAudioLanguage({ languages: undefined }, 'hi')).toBe(
+      false,
+    );
+    expect(providerSupportsAudioLanguage({ languages: ['hi'] }, 'hi')).toBe(
+      true,
+    );
+  });
+
+  it('health targets come from config only and exclude internal bingr', () => {
+    const targets = getProviderHealthTargets();
+    expect(targets.length).toBeGreaterThan(0);
+    expect(targets.find((t) => t.id === 'bingr')).toBeUndefined();
+    targets.forEach((t) => expect(t.url).toMatch(/^https:\/\/[^/]+$/));
   });
 });
