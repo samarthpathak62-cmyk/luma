@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 
-import { normalizeTmdbLanguage, getSubtitleLanguageCode } from '@/lib/tmdb-language';
+import {
+  getSubtitleLanguageCode,
+  normalizeTmdbLanguage,
+} from '@/lib/tmdb-language';
 import {
   buildTmdbProviderStorageId,
   buildTmdbProviderUrl,
@@ -157,8 +160,7 @@ export async function GET(request: Request) {
         ? await fetchTmdbSeason(tmdbId, season, tmdbLanguage, controller.signal)
         : null;
     const subtitleLang =
-      searchParams.get('subtitleLang') ||
-      getSubtitleLanguageCode(tmdbLanguage);
+      searchParams.get('subtitleLang') || getSubtitleLanguageCode(tmdbLanguage);
     const embedUrl = buildTmdbProviderUrl({
       tmdbId,
       mediaType,
