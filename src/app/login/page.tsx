@@ -11,6 +11,7 @@ import Turnstile from 'react-turnstile';
 import { isAllowedRegistrationEmail } from '@/lib/email-policy';
 import { checkForUpdates, CURRENT_VERSION, UpdateStatus } from '@/lib/version';
 
+import DiscordJoinButton from '@/components/DiscordJoinButton';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { useSite } from '@/components/SiteProvider';
 
@@ -488,6 +489,7 @@ function LoginPageClient() {
               )}
             </p>
           )}
+          <DiscordJoinButton variant='link' className='w-full' />
         </form>
       </div>
 
