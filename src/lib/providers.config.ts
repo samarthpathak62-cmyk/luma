@@ -82,6 +82,8 @@ export const PROVIDER_CONFIG: ProviderConfigEntry[] = [
     id: 'viduki-lang',
     label: 'Viduki',
     badge: '🌐 Multi-Language',
+    // NOTE (Dec 2026 docs check): viduki /2 "Multi language" hai par URL se audio language
+    // select karne ka koi param documented nahi — track player ke andar Settings -> Audio se chuna jata hai.
     // Aapke notes ke hisaab se (Hindi/Tamil/Telugu) — khud test karke confirm karo
     languages: ['en', 'hi', 'ta', 'te'],
     enabled: true,
