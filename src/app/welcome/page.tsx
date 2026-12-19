@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { getSiteUrl } from '@/lib/site-url';
 
 import DiscordJoinButton from '@/components/DiscordJoinButton';
+import SiteFooter from '@/components/SiteFooter';
 
 const TITLE = 'Luma Stream – Discover Movies, TV Shows & Anime';
 const DESCRIPTION =
@@ -129,6 +130,7 @@ export default function WelcomePage() {
           </div>
         </section>
       </div>
+      <SiteFooter />
     </main>
   );
 }
