@@ -13,8 +13,8 @@ export enum UpdateStatus {
 
 // 远程版本检查URL配置
 const VERSION_CHECK_URLS = [
-  'https://ghfast.top/raw.githubusercontent.com/Gerard-Devlin/Luma/main/VERSION.txt',
-  'https://raw.githubusercontent.com/Gerard-Devlin/Luma/main/VERSION.txt',
+  'https://ghfast.top/raw.githubusercontent.com/samarthpathak62-cmyk/luma/main/VERSION.txt',
+  'https://raw.githubusercontent.com/samarthpathak62-cmyk/luma/main/VERSION.txt',
 ];
 
 /**

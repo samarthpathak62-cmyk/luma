@@ -74,6 +74,77 @@ export const HOME_CURATED_CATEGORY_CONFIGS: CuratedCategoryConfig[] = [
       sort_by: 'popularity.desc',
     },
   },
+  // Original-language categories (TMDB original language, not dubbed audio)
+  {
+    slug: 'hindi-movies',
+    title: 'Hindi Movies',
+    mediaType: 'movie',
+    query: {
+      language: 'hi',
+      vote_count_gte: '50',
+      sort_by: 'popularity.desc',
+    },
+  },
+  {
+    slug: 'tamil-movies',
+    title: 'Tamil Movies',
+    mediaType: 'movie',
+    query: {
+      language: 'ta',
+      vote_count_gte: '50',
+      sort_by: 'popularity.desc',
+    },
+  },
+  {
+    slug: 'telugu-movies',
+    title: 'Telugu Movies',
+    mediaType: 'movie',
+    query: {
+      language: 'te',
+      vote_count_gte: '50',
+      sort_by: 'popularity.desc',
+    },
+  },
+  {
+    slug: 'malayalam-movies',
+    title: 'Malayalam Movies',
+    mediaType: 'movie',
+    query: {
+      language: 'ml',
+      vote_count_gte: '50',
+      sort_by: 'popularity.desc',
+    },
+  },
+  {
+    slug: 'kannada-movies',
+    title: 'Kannada Movies',
+    mediaType: 'movie',
+    query: {
+      language: 'kn',
+      vote_count_gte: '50',
+      sort_by: 'popularity.desc',
+    },
+  },
+  {
+    slug: 'korean-series',
+    title: 'Korean Series',
+    mediaType: 'tv',
+    query: {
+      language: 'ko',
+      vote_count_gte: '20',
+      sort_by: 'popularity.desc',
+    },
+  },
+  {
+    slug: 'hindi-series',
+    title: 'Hindi Series',
+    mediaType: 'tv',
+    query: {
+      language: 'hi',
+      vote_count_gte: '20',
+      sort_by: 'popularity.desc',
+    },
+  },
   {
     slug: 'nolan-films',
     title: 'Christopher Nolan Movies',
@@ -379,11 +450,11 @@ export const ALL_CURATED_CATEGORY_CONFIGS: CuratedCategoryConfig[] = [
 ];
 
 const curatedMap = new Map(
-  ALL_CURATED_CATEGORY_CONFIGS.map((item) => [item.slug, item])
+  ALL_CURATED_CATEGORY_CONFIGS.map((item) => [item.slug, item]),
 );
 
 export function getCuratedCategoryBySlug(
-  slug: string
+  slug: string,
 ): CuratedCategoryConfig | null {
   return curatedMap.get(slug) || null;
 }
@@ -391,7 +462,7 @@ export function getCuratedCategoryBySlug(
 export function buildCuratedCategoryQuery(
   config: CuratedCategoryConfig,
   page = 1,
-  useFallback = false
+  useFallback = false,
 ): URLSearchParams {
   const params = new URLSearchParams({
     media: config.mediaType,
@@ -399,7 +470,8 @@ export function buildCuratedCategoryQuery(
     page: String(Math.max(1, page)),
   });
 
-  const query = useFallback && config.fallbackQuery ? config.fallbackQuery : config.query;
+  const query =
+    useFallback && config.fallbackQuery ? config.fallbackQuery : config.query;
   Object.entries(query).forEach(([key, value]) => {
     if (!value) return;
     params.set(key, value);
