@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
+import Script from 'next/script';
 
 import './globals.css';
 import 'sweetalert2/dist/sweetalert2.min.css';
@@ -94,6 +95,16 @@ export default async function RootLayout({
       <body
         className={`${inter.className} min-h-screen bg-black text-gray-200`}
       >
+        {process.env.CF_WEB_ANALYTICS_TOKEN ? (
+          <Script
+            defer
+            src='https://static.cloudflareinsights.com/beacon.min.js'
+            data-cf-beacon={JSON.stringify({
+              token: process.env.CF_WEB_ANALYTICS_TOKEN,
+            })}
+            strategy='afterInteractive'
+          />
+        ) : null}
         <ThemeProvider
           attribute='class'
           defaultTheme='dark'

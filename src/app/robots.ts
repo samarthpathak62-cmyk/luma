@@ -8,7 +8,16 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/welcome', '/login'],
+        allow: [
+          '/',
+          '/welcome',
+          '/login',
+          '/about',
+          '/contact',
+          '/privacy',
+          '/terms',
+          '/dmca',
+        ],
         // Private / account / API areas stay out of search results.
         disallow: ['/api/', '/admin', '/play', '/player/', '/my', '/warning'],
       },
