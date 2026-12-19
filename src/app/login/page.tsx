@@ -13,6 +13,7 @@ import { checkForUpdates, CURRENT_VERSION, UpdateStatus } from '@/lib/version';
 
 import DiscordJoinButton from '@/components/DiscordJoinButton';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import SiteFooter from '@/components/SiteFooter';
 import { useSite } from '@/components/SiteProvider';
 
 type RuntimeConfig = {
@@ -505,6 +506,9 @@ function LoginPageClient() {
         </form>
       </div>
 
+      <div className='absolute inset-x-0 bottom-14 z-10'>
+        <SiteFooter />
+      </div>
       <VersionDisplay />
     </main>
   );
