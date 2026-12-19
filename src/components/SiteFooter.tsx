@@ -1,0 +1,30 @@
+import Link from 'next/link';
+
+const LINKS = [
+  ['About', '/about'],
+  ['Contact', '/contact'],
+  ['Privacy', '/privacy'],
+  ['Terms', '/terms'],
+  ['DMCA / Report content', '/dmca'],
+] as const;
+
+export default function SiteFooter() {
+  return (
+    <footer className='border-t border-white/10 px-4 py-6 text-center text-xs text-zinc-500'>
+      <nav
+        aria-label='Footer'
+        className='flex flex-wrap justify-center gap-x-5 gap-y-2'
+      >
+        {LINKS.map(([label, href]) => (
+          <Link key={href} href={href} className='hover:text-zinc-300'>
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <p className='mt-3'>
+        © {new Date().getFullYear()} Luma Stream. Luma Stream does not host or
+        upload any video files.
+      </p>
+    </footer>
+  );
+}
