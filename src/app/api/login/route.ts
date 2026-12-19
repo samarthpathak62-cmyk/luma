@@ -6,15 +6,11 @@ import { db } from '@/lib/db';
 
 const STORAGE_TYPE =
   (process.env.NEXT_PUBLIC_STORAGE_TYPE as
-    | 'localstorage'
-    | 'redis'
-    | 'd1'
-    | 'upstash'
-    | undefined) || 'localstorage';
+    'localstorage' | 'redis' | 'd1' | 'upstash' | undefined) || 'localstorage';
 
 async function generateSignature(
   data: string,
-  secret: string
+  secret: string,
 ): Promise<string> {
   const encoder = new TextEncoder();
   const keyData = encoder.encode(secret);
@@ -25,7 +21,7 @@ async function generateSignature(
     keyData,
     { name: 'HMAC', hash: 'SHA-256' },
     false,
-    ['sign']
+    ['sign'],
   );
 
   const signature = await crypto.subtle.sign('HMAC', key, messageData);
@@ -37,7 +33,7 @@ async function generateSignature(
 
 async function verifyTurnstileToken(
   req: NextRequest,
-  token: unknown
+  token: unknown,
 ): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
 
@@ -67,7 +63,7 @@ async function verifyTurnstileToken(
       {
         method: 'POST',
         body: formData,
-      }
+      },
     );
 
     if (!response.ok) {
@@ -86,7 +82,7 @@ async function generateAuthCookie(
   username?: string,
   password?: string,
   role?: 'owner' | 'admin' | 'user',
-  includePassword = false
+  includePassword = false,
 ): Promise<string> {
   const authData: any = { role: role || 'user' };
 
@@ -112,7 +108,7 @@ export async function POST(req: NextRequest) {
     } catch (error) {
       return NextResponse.json(
         { error: 'Invalid request body.' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -121,8 +117,10 @@ export async function POST(req: NextRequest) {
     const turnstilePassed = await verifyTurnstileToken(req, turnstileToken);
     if (!turnstilePassed) {
       return NextResponse.json(
-        { error: 'Turnstile verification failed. Please refresh and try again.' },
-        { status: 400 }
+        {
+          error: 'Turnstile verification failed. Please refresh and try again.',
+        },
+        { status: 400 },
       );
     }
 
@@ -136,7 +134,7 @@ export async function POST(req: NextRequest) {
           expires: new Date(0),
           sameSite: 'lax',
           httpOnly: false,
-          secure: false,
+          secure: req.nextUrl.protocol === 'https:',
         });
 
         return response;
@@ -145,14 +143,14 @@ export async function POST(req: NextRequest) {
       if (typeof password !== 'string') {
         return NextResponse.json(
           { error: 'Password is required.' },
-          { status: 400 }
+          { status: 400 },
         );
       }
 
       if (password !== envPassword) {
         return NextResponse.json(
           { ok: false, error: 'Incorrect password.' },
-          { status: 401 }
+          { status: 401 },
         );
       }
 
@@ -161,7 +159,7 @@ export async function POST(req: NextRequest) {
         undefined,
         password,
         'user',
-        true
+        true,
       );
       const expires = new Date();
       expires.setDate(expires.getDate() + 7);
@@ -170,7 +168,7 @@ export async function POST(req: NextRequest) {
         expires,
         sameSite: 'lax',
         httpOnly: false,
-        secure: false,
+        secure: req.nextUrl.protocol === 'https:',
       });
 
       return response;
@@ -179,13 +177,13 @@ export async function POST(req: NextRequest) {
     if (!username || typeof username !== 'string') {
       return NextResponse.json(
         { error: 'Username is required.' },
-        { status: 400 }
+        { status: 400 },
       );
     }
     if (!password || typeof password !== 'string') {
       return NextResponse.json(
         { error: 'Password is required.' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -198,7 +196,7 @@ export async function POST(req: NextRequest) {
         username,
         password,
         'owner',
-        false
+        false,
       );
       const expires = new Date();
       expires.setDate(expires.getDate() + 7);
@@ -207,14 +205,14 @@ export async function POST(req: NextRequest) {
         expires,
         sameSite: 'lax',
         httpOnly: false,
-        secure: false,
+        secure: req.nextUrl.protocol === 'https:',
       });
 
       return response;
     } else if (username === process.env.USERNAME) {
       return NextResponse.json(
         { error: 'Incorrect username or password.' },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -229,7 +227,7 @@ export async function POST(req: NextRequest) {
       if (!pass) {
         return NextResponse.json(
           { error: 'Incorrect username or password.' },
-          { status: 401 }
+          { status: 401 },
         );
       }
 
@@ -238,7 +236,7 @@ export async function POST(req: NextRequest) {
         username,
         password,
         user?.role || 'user',
-        false
+        false,
       );
       const expires = new Date();
       expires.setDate(expires.getDate() + 7);
@@ -247,7 +245,7 @@ export async function POST(req: NextRequest) {
         expires,
         sameSite: 'lax',
         httpOnly: false,
-        secure: false,
+        secure: req.nextUrl.protocol === 'https:',
       });
 
       return response;
