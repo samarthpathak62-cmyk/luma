@@ -17,7 +17,7 @@
   "vars": {
     "NEXT_PUBLIC_STORAGE_TYPE": "d1",
     "BREVO_SENDER_EMAIL": "pathakvishesh89@gmail.com",
-    "NEXT_PUBLIC_SITE_URL": "https://luma.long-leaf-e1d3.workers.dev",
+    "NEXT_PUBLIC_SITE_URL": "https://www.lumastream.dpdns.org",
     "SITE_NAME": "Luma",
     "USERNAME": "Wolf"
   },
