@@ -51,7 +51,11 @@ function VersionDisplay() {
   return (
     <button
       onClick={() =>
-        window.open('https://github.com/Gerard-Devlin/Luma', '_blank')
+        window.open(
+          'https://github.com/samarthpathak62-cmyk/luma',
+          '_blank',
+          'noopener,noreferrer',
+        )
       }
       className='ui-glass-control fixed bottom-4 left-1/2 z-20 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 whitespace-nowrap px-3 py-2 text-xs text-zinc-300 hover:text-white'
     >
