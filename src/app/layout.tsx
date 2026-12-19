@@ -6,6 +6,7 @@ import 'sweetalert2/dist/sweetalert2.min.css';
 
 import { getConfig } from '@/lib/config';
 import { DEFAULT_ANNOUNCEMENT } from '@/lib/legal';
+import { getSiteUrl } from '@/lib/site-url';
 
 import { GlobalErrorIndicator } from '../components/GlobalErrorIndicator';
 import { I18nProvider } from '../components/I18nProvider';
@@ -26,8 +27,14 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
+    metadataBase: getSiteUrl() ? new URL(getSiteUrl()) : undefined,
     title: siteName,
-    description: 'Movie and TV discovery',
+    description:
+      'Discover movies, TV shows and anime: trending titles, details, trailers and where to watch in your language.',
+    // Google Search Console HTML-tag verification (set GOOGLE_SITE_VERIFICATION in Cloudflare)
+    verification: process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : undefined,
     manifest: '/manifest.json',
     icons: {
       icon: [
@@ -51,8 +58,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   let siteName = process.env.SITE_NAME || 'Luma';
-  let announcement =
-    process.env.ANNOUNCEMENT || DEFAULT_ANNOUNCEMENT;
+  let announcement = process.env.ANNOUNCEMENT || DEFAULT_ANNOUNCEMENT;
   let enableRegister = process.env.NEXT_PUBLIC_ENABLE_REGISTER === 'true';
   if (
     process.env.NEXT_PUBLIC_STORAGE_TYPE !== 'd1' &&
