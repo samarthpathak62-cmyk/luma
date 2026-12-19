@@ -15,12 +15,12 @@
 ![Next.js](https://img.shields.io/badge/Next.js-14-000?style=for-the-badge&logo=nextdotjs)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3-38bdf8?style=for-the-badge&logo=tailwindcss)
 ![TypeScript](https://img.shields.io/badge/TypeScript-4.x-3178c6?style=for-the-badge&logo=typescript)
-![License](https://img.shields.io/github/license/Gerard-Devlin/Luma?style=for-the-badge)
+![License](https://img.shields.io/github/license/samarthpathak62-cmyk/luma?style=for-the-badge)
 ![Docker Ready](https://img.shields.io/badge/Docker-ready-blue?style=for-the-badge&logo=docker)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-Worker-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-Powered-dc382d?style=for-the-badge&logo=redis&logoColor=white)
 ![TMDB](https://img.shields.io/badge/TMDB-Enhanced-01b4e4?style=for-the-badge)
-![Stars](https://img.shields.io/github/stars/Gerard-Devlin/Luma?style=for-the-badge&logo=github&logoColor=white&color=7c3aed)
+![Stars](https://img.shields.io/github/stars/samarthpathak62-cmyk/luma?style=for-the-badge&logo=github&logoColor=white&color=7c3aed)
 
 </div>
 
