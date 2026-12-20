@@ -11,6 +11,7 @@ import Turnstile from 'react-turnstile';
 import { isAllowedRegistrationEmail } from '@/lib/email-policy';
 import { checkForUpdates, CURRENT_VERSION, UpdateStatus } from '@/lib/version';
 
+import CookieNotice from '@/components/CookieNotice';
 import DiscordJoinButton from '@/components/DiscordJoinButton';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import SiteFooter from '@/components/SiteFooter';
@@ -507,12 +508,11 @@ function LoginPageClient() {
             </p>
           )}
           <DiscordJoinButton variant='link' className='w-full' />
+          <SiteFooter compact />
         </form>
       </div>
 
-      <div className='absolute inset-x-0 bottom-14 z-10'>
-        <SiteFooter />
-      </div>
+      <CookieNotice className='bottom-16' />
       <VersionDisplay />
     </main>
   );
