@@ -138,6 +138,6 @@ function shouldSkipAuth(pathname: string): boolean {
 // 配置middleware匹配规则
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|login|welcome|about|privacy|terms|dmca|contact|robots.txt|sitemap.xml|google|warning|api/login|api/register|api/logout|api/server-config).*)',
+    '/((?!_next/static|_next/image|favicon.ico|login|welcome|faq|report|about|privacy|terms|dmca|contact|robots.txt|sitemap.xml|google|warning|api/login|api/register|api/logout|api/server-config|api/report).*)',
   ],
 };

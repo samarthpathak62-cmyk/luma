@@ -174,6 +174,19 @@ function LoginPageClient() {
     ).RUNTIME_CONFIG;
 
     setRuntimeConfig(runtime ?? null);
+
+    // Admin-controlled signup toggle wins over the build-time env default.
+    fetch('/api/server-config')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && typeof data.AllowRegister === 'boolean') {
+          setRuntimeConfig((prev) => ({
+            ...(prev ?? ({} as RuntimeConfig)),
+            ENABLE_REGISTER: data.AllowRegister,
+          }));
+        }
+      })
+      .catch(() => undefined);
   }, []);
 
   useEffect(() => {

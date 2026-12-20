@@ -13,12 +13,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
     },
-    ...['about', 'contact', 'privacy', 'terms', 'dmca'].map((p) => ({
-      url: `${base}/${p}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.3,
-    })),
+    ...['about', 'faq', 'report', 'contact', 'privacy', 'terms', 'dmca'].map(
+      (p) => ({
+        url: `${base}/${p}`,
+        lastModified: now,
+        changeFrequency: 'monthly' as const,
+        priority: 0.3,
+      }),
+    ),
     {
       url: `${base}/login`,
       lastModified: now,

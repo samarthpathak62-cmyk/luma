@@ -9,6 +9,12 @@ import Swal from 'sweetalert2';
 import { AdminConfig, AdminConfigResult } from '@/lib/admin.types';
 import { getAuthInfoFromBrowserCookie } from '@/lib/auth';
 
+import {
+  BackupPanel,
+  FeaturesPanel,
+  OverviewPanel,
+  ReportsPanel,
+} from '@/components/admin/AdminExtras';
 import PageLayout from '@/components/PageLayout';
 
 // 缁熶竴寮圭獥鏂规硶锛堝繀椤诲湪棣栨浣跨敤鍓嶅畾涔夛級
@@ -31,7 +37,6 @@ interface SiteConfig {
   SiteInterfaceCacheTime: number;
   DiscordInviteUrl?: string;
 }
-
 
 // 鍙姌鍙犳爣绛剧粍浠?
 interface CollapsibleTabProps {
@@ -168,7 +173,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
     await handleUserAction(
       'changePassword',
       changePasswordUser.username,
-      changePasswordUser.password
+      changePasswordUser.password,
     );
     setChangePasswordUser({ username: '', password: '' });
     setShowChangePasswordForm(false);
@@ -207,7 +212,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
       | 'changePassword'
       | 'deleteUser',
     targetUsername: string,
-    targetPassword?: string
+    targetPassword?: string,
   ) => {
     try {
       const res = await fetch('/api/admin/user', {
@@ -486,15 +491,15 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                               user.role === 'owner'
                                 ? 'bg-yellow-100 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-300'
                                 : user.role === 'admin'
-                                ? 'bg-purple-100 dark:bg-purple-900/20 text-purple-800 dark:text-purple-300'
-                                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                                  ? 'bg-purple-100 dark:bg-purple-900/20 text-purple-800 dark:text-purple-300'
+                                  : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
                             }`}
                           >
                             {user.role === 'owner'
                               ? 'Owner'
                               : user.role === 'admin'
-                              ? 'Admin'
-                              : 'User'}
+                                ? 'Admin'
+                                : 'User'}
                           </span>
                         </td>
                         <td className='px-6 py-4 whitespace-nowrap'>
@@ -788,7 +793,13 @@ function AdminPageClient() {
   const [expandedTabs, setExpandedTabs] = useState<{ [key: string]: boolean }>({
     userConfig: false,
     siteConfig: false,
+    overview: true,
+    features: false,
+    reports: false,
+    backup: false,
   });
+  const [overviewKey, setOverviewKey] = useState(0);
+  const bump = () => setOverviewKey((k) => k + 1);
 
   // 鑾峰彇绠＄悊鍛橀厤缃?
   // showLoading 鐢ㄤ簬鎺у埗鏄惁鍦ㄨ姹傛湡闂存樉绀烘暣浣撳姞杞介鏋躲€?
@@ -903,6 +914,45 @@ function AdminPageClient() {
 
           {/* 绔欑偣閰嶇疆鏍囩 */}
           <CollapsibleTab
+            title='Overview & Activity'
+            icon={
+              <Settings
+                size={20}
+                className='text-gray-600 dark:text-gray-400'
+              />
+            }
+            isExpanded={expandedTabs.overview}
+            onToggle={() => toggleTab('overview')}
+          >
+            <OverviewPanel refreshKey={overviewKey} />
+          </CollapsibleTab>
+
+          <CollapsibleTab
+            title='Features & Maintenance'
+            icon={
+              <Settings
+                size={20}
+                className='text-gray-600 dark:text-gray-400'
+              />
+            }
+            isExpanded={expandedTabs.features}
+            onToggle={() => toggleTab('features')}
+          >
+            <FeaturesPanel initial={(config as any)?.Features} onSaved={bump} />
+          </CollapsibleTab>
+
+          <CollapsibleTab
+            title={`Reports Inbox (${((config as any)?.Reports || []).filter((r: any) => r.status === 'open').length} open)`}
+            icon={
+              <Users size={20} className='text-gray-600 dark:text-gray-400' />
+            }
+            isExpanded={expandedTabs.reports}
+            onToggle={() => toggleTab('reports')}
+          >
+            <ReportsPanel onChanged={bump} />
+          </CollapsibleTab>
+
+          <CollapsibleTab
             title='Site Settings'
             icon={
               <Settings
@@ -932,6 +982,22 @@ function AdminPageClient() {
                 refreshConfig={fetchConfig}
               />
             </CollapsibleTab>
+
+            {role === 'owner' && (
+              <CollapsibleTab
+                title='Backup'
+                icon={
+                  <Settings
+                    size={20}
+                    className='text-gray-600 dark:text-gray-400'
+                  />
+                }
+                isExpanded={expandedTabs.backup}
+                onToggle={() => toggleTab('backup')}
+              >
+                <BackupPanel />
+              </CollapsibleTab>
+            )}
           </div>
         </div>
       </div>

@@ -13,6 +13,8 @@ export default function robots(): MetadataRoute.Robots {
           '/welcome',
           '/login',
           '/about',
+          '/faq',
+          '/report',
           '/contact',
           '/privacy',
           '/terms',

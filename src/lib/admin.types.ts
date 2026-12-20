@@ -1,3 +1,29 @@
+export type ReportType = 'copyright' | 'broken' | 'feedback' | 'other';
+
+export interface ContentReport {
+  id: string;
+  createdAt: number;
+  type: ReportType;
+  url?: string;
+  message: string;
+  contact?: string;
+  status: 'open' | 'resolved';
+}
+
+export interface AuditEntry {
+  ts: number;
+  actor: string;
+  action: string;
+  target?: string;
+}
+
+export interface FeatureFlags {
+  MaintenanceMode: boolean;
+  MaintenanceMessage: string;
+  /** Provider ids hidden from the player menu and skipped by auto-fallback */
+  DisabledProviders: string[];
+}
+
 export interface AdminConfig {
   SiteConfig: {
     SiteName: string;
@@ -14,6 +40,9 @@ export interface AdminConfig {
       banned?: boolean;
     }[];
   };
+  Features?: Partial<FeatureFlags>;
+  Reports?: ContentReport[];
+  AuditLog?: AuditEntry[];
 }
 
 export interface AdminConfigResult {

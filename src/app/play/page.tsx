@@ -60,6 +60,7 @@ import {
 } from '@/lib/tmdb-player-sources';
 import { SearchResult } from '@/lib/types';
 import { useProviderAutoFallback } from '@/hooks/useProviderAutoFallback';
+import { useServerFlags } from '@/hooks/useServerFlags';
 
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import PageLayout from '@/components/PageLayout';
@@ -1265,9 +1266,13 @@ function PlayPageClient() {
     }
   };
 
-  const downProviders = Object.entries(providerHealth)
-    .filter(([, h]) => h.status === 'down')
-    .map(([id]) => id);
+  const serverFlags = useServerFlags();
+  const downProviders = [
+    ...Object.entries(providerHealth)
+      .filter(([, h]) => h.status === 'down')
+      .map(([id]) => id),
+    ...serverFlags.DisabledProviders,
+  ];
 
   useProviderAutoFallback({
     currentProvider: playerProvider,
@@ -1329,7 +1334,9 @@ function PlayPageClient() {
   };
 
   const audioLanguageOptions = getAvailableAudioLanguages();
-  const sortedProviders = [...TMDB_PLAYER_PROVIDERS].sort((a, b) => {
+  const sortedProviders = TMDB_PLAYER_PROVIDERS.filter(
+    (p) => !serverFlags.DisabledProviders.includes(p.id),
+  ).sort((a, b) => {
     const rank = (p: TmdbPlayerProvider) =>
       (providerSupportsAudioLanguage(p, audioLang) && audioLang !== 'auto'
         ? 0

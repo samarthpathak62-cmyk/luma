@@ -39,8 +39,11 @@ function applyEnvironmentOverrides(adminConfig: AdminConfig): AdminConfig {
     adminConfig.SiteConfig.SiteInterfaceCacheTime ||
     fileConfig.cache_time ||
     7200;
-  adminConfig.UserConfig.AllowRegister =
-    process.env.NEXT_PUBLIC_ENABLE_REGISTER === 'true';
+  // Env is only the default; once an admin flips the toggle, the stored value wins.
+  if (typeof adminConfig.UserConfig.AllowRegister !== 'boolean') {
+    adminConfig.UserConfig.AllowRegister =
+      process.env.NEXT_PUBLIC_ENABLE_REGISTER === 'true';
+  }
   return adminConfig;
 }
 

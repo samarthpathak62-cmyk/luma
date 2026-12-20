@@ -2,6 +2,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 
+import { appendAudit } from '@/lib/admin-features';
 import { getAuthInfoFromCookie } from '@/lib/auth';
 import { getConfig } from '@/lib/config';
 import { getStorage } from '@/lib/db';
@@ -12,7 +13,7 @@ export async function POST(request: NextRequest) {
   if (storageType === 'localstorage') {
     return NextResponse.json(
       { error: 'Admin settings are not supported with localStorage' },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -35,7 +36,7 @@ export async function POST(request: NextRequest) {
     if (discordInvite === null) {
       return NextResponse.json(
         { error: 'Invalid Discord invite link (use https://discord.gg/xxxx)' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -46,7 +47,7 @@ export async function POST(request: NextRequest) {
     ) {
       return NextResponse.json(
         { error: 'Invalid request payload' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -55,12 +56,12 @@ export async function POST(request: NextRequest) {
 
     if (authInfo.username !== process.env.USERNAME) {
       const user = adminConfig.UserConfig.Users.find(
-        (item) => item.username === authInfo.username
+        (item) => item.username === authInfo.username,
       );
       if (!user || user.role !== 'admin') {
         return NextResponse.json(
           { error: 'Insufficient permission' },
-          { status: 401 }
+          { status: 401 },
         );
       }
     }
@@ -73,6 +74,7 @@ export async function POST(request: NextRequest) {
       DiscordInviteUrl: discordInvite,
     };
 
+    appendAudit(adminConfig, authInfo.username, 'site.update');
     if (storage && typeof (storage as any).setAdminConfig === 'function') {
       await (storage as any).setAdminConfig(adminConfig);
     }
@@ -83,7 +85,7 @@ export async function POST(request: NextRequest) {
         headers: {
           'Cache-Control': 'no-store',
         },
-      }
+      },
     );
   } catch (error) {
     console.error('Failed to update site settings:', error);
@@ -92,7 +94,7 @@ export async function POST(request: NextRequest) {
         error: 'Failed to update site settings',
         details: (error as Error).message,
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

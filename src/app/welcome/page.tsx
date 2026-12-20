@@ -1,6 +1,16 @@
+import {
+  Bookmark,
+  Compass,
+  Languages,
+  PlayCircle,
+  Server,
+  Smartphone,
+} from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 
+import { FAQ_ITEMS } from '@/lib/faq';
 import { getSiteUrl } from '@/lib/site-url';
 
 import CookieNotice from '@/components/CookieNotice';
@@ -31,101 +41,179 @@ export function generateMetadata(): Metadata {
   };
 }
 
-const FEATURES = [
-  [
-    'Discover',
-    'Trending, top rated and curated rows for movies, TV shows and anime.',
-  ],
-  ['Details', 'Cast, ratings, seasons, episodes and trailers for every title.'],
-  [
-    'Your language',
-    'Choose subtitle and audio language preferences and switch servers when one is down.',
-  ],
-  [
-    'Your library',
-    'Favorites and continue-watching sync to your free account.',
-  ],
+const STEPS = [
+  ['Create a free account', 'Sign up with your email and confirm it once.'],
+  ['Find something to watch', 'Browse trending rows or search any title.'],
+  ['Pick a server & language', 'Switch servers any time if one is slow.'],
 ] as const;
 
-const FAQ = [
-  [
-    'Is Luma Stream free?',
-    'Yes. Creating an account is free and only needs an email confirmation.',
-  ],
-  [
-    'Does Luma Stream host videos?',
-    'No. Luma Stream only provides search, indexing and links. Media is provided by third-party services, which are responsible for their own content.',
-  ],
-  [
-    'How do I report content?',
-    'Rights holders can contact us through our Discord server or the site owner with ownership proof and the link, and we will review and act in line with the law.',
-  ],
+const FEATURES = [
+  {
+    icon: Compass,
+    title: 'Discover',
+    text: 'Trending, top rated and curated rows for movies, TV shows and anime, including Hindi, Tamil, Telugu, Malayalam, Kannada and Korean picks.',
+  },
+  {
+    icon: PlayCircle,
+    title: 'Rich details',
+    text: 'Cast, ratings, seasons, episodes and trailers for every title.',
+  },
+  {
+    icon: Server,
+    title: 'Multiple servers',
+    text: 'Several third-party servers with live status dots and automatic fallback when one fails.',
+  },
+  {
+    icon: Languages,
+    title: 'Your language',
+    text: 'Interface in English, Chinese and Hindi, plus audio and subtitle language preferences.',
+  },
+  {
+    icon: Bookmark,
+    title: 'Your library',
+    text: 'Favorites, history and continue-watching saved to your free account.',
+  },
+  {
+    icon: Smartphone,
+    title: 'Any device',
+    text: 'Works in your phone, tablet or desktop browser. No app to install.',
+  },
 ] as const;
 
 export default function WelcomePage() {
   const base = getSiteUrl();
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Luma Stream',
-    description: DESCRIPTION,
-    ...(base ? { url: base } : {}),
-  };
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Luma Stream',
+      description: DESCRIPTION,
+      ...(base ? { url: base } : {}),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQ_ITEMS.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+  ];
 
   return (
-    <main className='min-h-screen bg-black px-4 py-12 text-white'>
+    <main className='min-h-screen bg-black text-white'>
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className='mx-auto max-w-3xl'>
-        <Image
-          src='/logo.png'
-          alt='Luma Stream'
-          width={224}
-          height={56}
-          priority
-          className='mx-auto mb-8 h-14 w-auto'
+
+      {/* Hero */}
+      <section className='relative overflow-hidden px-4 pb-16 pt-12'>
+        <div
+          aria-hidden='true'
+          className='pointer-events-none absolute left-1/2 top-[-6rem] h-[28rem] w-[44rem] -translate-x-1/2 rounded-full bg-gradient-to-br from-indigo-600/30 via-fuchsia-600/20 to-transparent blur-3xl'
         />
-        <h1 className='text-center text-3xl font-bold sm:text-4xl'>
-          Discover movies, TV shows &amp; anime
-        </h1>
-        <p className='mx-auto mt-4 max-w-xl text-center text-zinc-300'>
-          {DESCRIPTION}
-        </p>
-
-        <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
-          <WelcomeCta />
-          <DiscordJoinButton className='h-12 px-5' />
+        <div className='relative mx-auto max-w-3xl text-center'>
+          <Image
+            src='/logo.png'
+            alt='Luma Stream'
+            width={224}
+            height={56}
+            priority
+            className='mx-auto mb-8 h-14 w-auto'
+          />
+          <h1 className='text-4xl font-bold leading-tight sm:text-5xl'>
+            Discover movies, TV shows{' '}
+            <span className='bg-gradient-to-r from-indigo-400 to-fuchsia-400 bg-clip-text text-transparent'>
+              &amp; anime
+            </span>
+          </h1>
+          <p className='mx-auto mt-5 max-w-xl text-zinc-300'>{DESCRIPTION}</p>
+          <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
+            <WelcomeCta />
+            <DiscordJoinButton className='h-12 px-5' />
+          </div>
+          <p className='mt-4 text-xs text-zinc-500'>
+            Free account · No app to install · Luma Stream does not host videos
+          </p>
         </div>
+      </section>
 
-        <section
-          className='mt-14 grid gap-4 sm:grid-cols-2'
-          aria-label='Features'
-        >
-          {FEATURES.map(([title, text]) => (
-            <div
+      {/* How it works */}
+      <section
+        className='mx-auto max-w-4xl px-4 py-12'
+        aria-label='How it works'
+      >
+        <h2 className='text-center text-2xl font-bold'>How it works</h2>
+        <ol className='mt-8 grid gap-4 sm:grid-cols-3'>
+          {STEPS.map(([title, text], i) => (
+            <li
               key={title}
               className='rounded-2xl border border-white/10 bg-white/5 p-5'
             >
-              <h2 className='text-lg font-semibold'>{title}</h2>
+              <span className='flex h-8 w-8 items-center justify-center rounded-full bg-white text-sm font-bold text-black'>
+                {i + 1}
+              </span>
+              <h3 className='mt-3 font-semibold'>{title}</h3>
+              <p className='mt-1 text-sm text-zinc-300'>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Features */}
+      <section className='mx-auto max-w-5xl px-4 py-12' aria-label='Features'>
+        <h2 className='text-center text-2xl font-bold'>
+          Everything in one place
+        </h2>
+        <div className='mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+          {FEATURES.map(({ icon: Icon, title, text }) => (
+            <div
+              key={title}
+              className='rounded-2xl border border-white/10 bg-white/5 p-5 transition-colors hover:bg-white/10'
+            >
+              <Icon className='h-6 w-6 text-indigo-300' aria-hidden='true' />
+              <h3 className='mt-3 text-lg font-semibold'>{title}</h3>
               <p className='mt-1 text-sm text-zinc-300'>{text}</p>
             </div>
           ))}
-        </section>
+        </div>
+      </section>
 
-        <section className='mt-14' aria-label='FAQ'>
-          <h2 className='mb-4 text-2xl font-bold'>FAQ</h2>
-          <div className='space-y-4'>
-            {FAQ.map(([q, a]) => (
-              <div key={q}>
-                <h3 className='font-semibold'>{q}</h3>
-                <p className='text-sm text-zinc-300'>{a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
+      {/* FAQ */}
+      <section className='mx-auto max-w-3xl px-4 py-12' aria-label='FAQ'>
+        <h2 className='mb-6 text-center text-2xl font-bold'>
+          Frequently asked questions
+        </h2>
+        <div className='space-y-3'>
+          {FAQ_ITEMS.slice(0, 6).map(([q, a]) => (
+            <details
+              key={q}
+              className='group rounded-xl border border-white/10 bg-white/5 p-4'
+            >
+              <summary className='cursor-pointer list-none font-medium'>
+                {q}
+              </summary>
+              <p className='mt-2 text-sm text-zinc-300'>{a}</p>
+            </details>
+          ))}
+        </div>
+        <p className='mt-4 text-center text-sm'>
+          <Link href='/faq' className='text-sky-400 hover:underline'>
+            See all questions
+          </Link>
+        </p>
+      </section>
+
+      {/* Final CTA */}
+      <section className='px-4 pb-16 text-center'>
+        <h2 className='text-2xl font-bold'>Ready to start?</h2>
+        <div className='mt-5 flex justify-center'>
+          <WelcomeCta />
+        </div>
+      </section>
+
       <SiteFooter />
       <CookieNotice />
     </main>

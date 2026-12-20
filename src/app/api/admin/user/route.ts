@@ -2,6 +2,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 
+import { appendAudit } from '@/lib/admin-features';
 import { getAuthInfoFromCookie } from '@/lib/auth';
 import { getConfig } from '@/lib/config';
 import { getStorage } from '@/lib/db';
@@ -23,7 +24,7 @@ export async function POST(request: NextRequest) {
   if (storageType === 'localstorage') {
     return NextResponse.json(
       { error: 'Admin settings are not supported with localStorage' },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
@@ -50,7 +51,7 @@ export async function POST(request: NextRequest) {
     if (action !== 'setAllowRegister' && !targetUsername) {
       return NextResponse.json(
         { error: 'Missing target user' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -62,7 +63,7 @@ export async function POST(request: NextRequest) {
     ) {
       return NextResponse.json(
         { error: 'You cannot perform this action on yourself' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -74,19 +75,19 @@ export async function POST(request: NextRequest) {
       operatorRole = 'owner';
     } else {
       const userEntry = adminConfig.UserConfig.Users.find(
-        (u) => u.username === username
+        (u) => u.username === username,
       );
       if (!userEntry || userEntry.role !== 'admin') {
         return NextResponse.json(
           { error: 'Permission denied' },
-          { status: 401 }
+          { status: 401 },
         );
       }
       operatorRole = 'admin';
     }
 
     let targetEntry = adminConfig.UserConfig.Users.find(
-      (u) => u.username === targetUsername
+      (u) => u.username === targetUsername,
     );
 
     if (
@@ -96,7 +97,7 @@ export async function POST(request: NextRequest) {
     ) {
       return NextResponse.json(
         { error: 'Cannot modify the site owner' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -113,19 +114,19 @@ export async function POST(request: NextRequest) {
           if (targetEntry) {
             return NextResponse.json(
               { error: 'User already exists' },
-              { status: 400 }
+              { status: 400 },
             );
           }
           if (!targetPassword) {
             return NextResponse.json(
               { error: 'Missing target user password' },
-              { status: 400 }
+              { status: 400 },
             );
           }
           if (!storage || typeof storage.registerUser !== 'function') {
             return NextResponse.json(
               { error: 'User registration storage is not configured' },
-              { status: 500 }
+              { status: 500 },
             );
           }
           await storage.registerUser(targetUsername!, targetPassword);
@@ -143,13 +144,13 @@ export async function POST(request: NextRequest) {
           if (!targetEntry) {
             return NextResponse.json(
               { error: 'Target user does not exist' },
-              { status: 404 }
+              { status: 404 },
             );
           }
           if (isTargetAdmin && operatorRole !== 'owner') {
             return NextResponse.json(
               { error: 'Only the site owner can ban admins' },
-              { status: 401 }
+              { status: 401 },
             );
           }
           targetEntry.banned = true;
@@ -159,13 +160,13 @@ export async function POST(request: NextRequest) {
           if (!targetEntry) {
             return NextResponse.json(
               { error: 'Target user does not exist' },
-              { status: 404 }
+              { status: 404 },
             );
           }
           if (isTargetAdmin && operatorRole !== 'owner') {
             return NextResponse.json(
               { error: 'Only the site owner can manage admins' },
-              { status: 401 }
+              { status: 401 },
             );
           }
           targetEntry.banned = false;
@@ -175,19 +176,19 @@ export async function POST(request: NextRequest) {
           if (!targetEntry) {
             return NextResponse.json(
               { error: 'Target user does not exist' },
-              { status: 404 }
+              { status: 404 },
             );
           }
           if (targetEntry.role === 'admin') {
             return NextResponse.json(
               { error: 'User is already an admin' },
-              { status: 400 }
+              { status: 400 },
             );
           }
           if (operatorRole !== 'owner') {
             return NextResponse.json(
               { error: 'Only the site owner can make admins' },
-              { status: 401 }
+              { status: 401 },
             );
           }
           targetEntry.role = 'admin';
@@ -197,19 +198,19 @@ export async function POST(request: NextRequest) {
           if (!targetEntry) {
             return NextResponse.json(
               { error: 'Target user does not exist' },
-              { status: 404 }
+              { status: 404 },
             );
           }
           if (targetEntry.role !== 'admin') {
             return NextResponse.json(
               { error: 'Target user is not an admin' },
-              { status: 400 }
+              { status: 400 },
             );
           }
           if (operatorRole !== 'owner') {
             return NextResponse.json(
               { error: 'Only the site owner can remove admins' },
-              { status: 401 }
+              { status: 401 },
             );
           }
           targetEntry.role = 'user';
@@ -219,20 +220,20 @@ export async function POST(request: NextRequest) {
           if (!targetEntry) {
             return NextResponse.json(
               { error: 'Target user does not exist' },
-              { status: 404 }
+              { status: 404 },
             );
           }
           if (!targetPassword) {
             return NextResponse.json(
               { error: 'Missing new password' },
-              { status: 400 }
+              { status: 400 },
             );
           }
 
           if (targetEntry.role === 'owner') {
             return NextResponse.json(
               { error: 'Cannot change the site owner password' },
-              { status: 401 }
+              { status: 401 },
             );
           }
 
@@ -243,14 +244,14 @@ export async function POST(request: NextRequest) {
           ) {
             return NextResponse.json(
               { error: 'Only the site owner can change other admin passwords' },
-              { status: 401 }
+              { status: 401 },
             );
           }
 
           if (!storage || typeof storage.changePassword !== 'function') {
             return NextResponse.json(
               { error: 'Password storage is not configured' },
-              { status: 500 }
+              { status: 500 },
             );
           }
 
@@ -261,35 +262,35 @@ export async function POST(request: NextRequest) {
           if (!targetEntry) {
             return NextResponse.json(
               { error: 'Target user does not exist' },
-              { status: 404 }
+              { status: 404 },
             );
           }
 
           if (username === targetUsername) {
             return NextResponse.json(
               { error: 'You cannot delete yourself' },
-              { status: 400 }
+              { status: 400 },
             );
           }
 
           if (isTargetAdmin && operatorRole !== 'owner') {
             return NextResponse.json(
               { error: 'Only the site owner can delete admins' },
-              { status: 401 }
+              { status: 401 },
             );
           }
 
           if (!storage || typeof storage.deleteUser !== 'function') {
             return NextResponse.json(
               { error: 'User deletion storage is not configured' },
-              { status: 500 }
+              { status: 500 },
             );
           }
 
           await storage.deleteUser(targetUsername!);
 
           const userIndex = adminConfig.UserConfig.Users.findIndex(
-            (u) => u.username === targetUsername
+            (u) => u.username === targetUsername,
           );
           if (userIndex > -1) {
             adminConfig.UserConfig.Users.splice(userIndex, 1);
@@ -300,10 +301,17 @@ export async function POST(request: NextRequest) {
         default:
           return NextResponse.json(
             { error: 'Unknown action' },
-            { status: 400 }
+            { status: 400 },
           );
       }
     }
+
+    appendAudit(
+      adminConfig,
+      username,
+      `user.${action}`,
+      action === 'setAllowRegister' ? String(allowRegister) : targetUsername,
+    );
 
     if (storage && typeof (storage as any).setAdminConfig === 'function') {
       await (storage as any).setAdminConfig(adminConfig);
@@ -315,7 +323,7 @@ export async function POST(request: NextRequest) {
         headers: {
           'Cache-Control': 'no-store',
         },
-      }
+      },
     );
   } catch (error) {
     console.error('User management operation failed:', error);
@@ -324,7 +332,7 @@ export async function POST(request: NextRequest) {
         error: 'User management operation failed',
         details: (error as Error).message,
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

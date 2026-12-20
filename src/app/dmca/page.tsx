@@ -40,6 +40,10 @@ export default function DmcaPage() {
           is accurate.
         </li>
       </ul>
+      <p>
+        You can also use the <a href='/report'>report form</a> to flag a link or
+        content.
+      </p>
       <h2>What happens next</h2>
       <p>
         After verification we will take the necessary action, such as removing
