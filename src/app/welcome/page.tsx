@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 
 import { getSiteUrl } from '@/lib/site-url';
 
+import CookieNotice from '@/components/CookieNotice';
 import DiscordJoinButton from '@/components/DiscordJoinButton';
 import SiteFooter from '@/components/SiteFooter';
+import WelcomeCta from '@/components/WelcomeCta';
 
 const TITLE = 'Luma Stream – Discover Movies, TV Shows & Anime';
 const DESCRIPTION =
@@ -94,12 +95,7 @@ export default function WelcomePage() {
         </p>
 
         <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
-          <Link
-            href='/login'
-            className='rounded-lg bg-white px-6 py-3 font-semibold text-black hover:bg-zinc-200'
-          >
-            Sign in / Sign up
-          </Link>
+          <WelcomeCta />
           <DiscordJoinButton className='h-12 px-5' />
         </div>
 
@@ -131,6 +127,7 @@ export default function WelcomePage() {
         </section>
       </div>
       <SiteFooter />
+      <CookieNotice />
     </main>
   );
 }
