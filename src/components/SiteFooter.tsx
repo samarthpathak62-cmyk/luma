@@ -8,7 +8,22 @@ const LINKS = [
   ['DMCA / Report content', '/dmca'],
 ] as const;
 
-export default function SiteFooter() {
+export default function SiteFooter({ compact = false }: { compact?: boolean }) {
+  if (compact) {
+    return (
+      <nav
+        aria-label='Footer'
+        className='mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 border-t border-white/10 pt-4 text-xs text-zinc-500'
+      >
+        {LINKS.map(([label, href]) => (
+          <Link key={href} href={href} className='hover:text-zinc-300'>
+            {label}
+          </Link>
+        ))}
+      </nav>
+    );
+  }
+
   return (
     <footer className='border-t border-white/10 px-4 py-6 text-center text-xs text-zinc-500'>
       <nav
