@@ -79,12 +79,20 @@ export default async function RootLayout({
 
   return (
     <html lang='en' suppressHydrationWarning>
-      <head>
+            <head>
         <meta
           name='viewport'
           content='width=device-width, initial-scale=1.0, viewport-fit=cover'
         />
         <meta name="monetag" content="ea05e079884fc16f6dd766735771d3bf" />
+
+        <script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="325833"
+          async
+          data-cfasync="false"
+        />
+
         {/* Serialize runtime flags directly into the initial document. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script
