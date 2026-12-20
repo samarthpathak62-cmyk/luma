@@ -84,6 +84,7 @@ export default async function RootLayout({
           name='viewport'
           content='width=device-width, initial-scale=1.0, viewport-fit=cover'
         />
+        <meta name="monetag" content="ea05e079884fc16f6dd766735771d3bf" />
         {/* Serialize runtime flags directly into the initial document. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script
