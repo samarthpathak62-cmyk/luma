@@ -30,6 +30,7 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { getAuthInfoFromBrowserCookie } from '@/lib/auth';
 import {
   deleteFavorite,
   generateStorageKey,
@@ -475,6 +476,15 @@ function DetailPageClient() {
   const handleToggleFavorite = useCallback(async () => {
     if (!detail || !favoriteId || favoritePending) return;
 
+    if (!getAuthInfoFromBrowserCookie()) {
+      router.push(
+        `/login?redirect=${encodeURIComponent(
+          window.location.pathname + window.location.search,
+        )}`,
+      );
+      return;
+    }
+
     setFavoritePending(true);
     try {
       if (favorited) {
@@ -497,7 +507,7 @@ function DetailPageClient() {
     } finally {
       setFavoritePending(false);
     }
-  }, [detail, favoriteId, favoritePending, favorited]);
+  }, [detail, favoriteId, favoritePending, favorited, router]);
 
   useEffect(() => {
     let cancelled = false;

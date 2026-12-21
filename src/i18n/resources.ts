@@ -89,6 +89,7 @@ export const resources = {
         dontHaveAccount: "Don't have an account?",
         email: 'Email',
         emailConfirmed: 'Email confirmed. You can sign in now.',
+        signInToWatch: 'Sign in or create a free account to start watching.',
         emailProviderNotAllowed:
           'Please use a mainstream email provider or an education email address.',
         enterAccessPassword: 'Enter access password',
@@ -454,6 +455,7 @@ export const resources = {
         dontHaveAccount: '还没有账号？',
         email: '邮箱',
         emailConfirmed: '邮箱已确认，现在可以登录。',
+        signInToWatch: '请登录或创建免费账号后开始观看。',
         emailProviderNotAllowed: '仅支持主流邮箱或教育邮箱注册。',
         enterAccessPassword: '输入访问密码',
         enterEmail: '输入邮箱地址',
@@ -818,6 +820,7 @@ export const resources = {
         dontHaveAccount: 'खाता नहीं है?',
         email: 'ईमेल',
         emailConfirmed: 'ईमेल पुष्टि हो गया। अब साइन इन कर सकते हैं।',
+        signInToWatch: 'देखना शुरू करने के लिए साइन इन करें या मुफ़्त अकाउंट बनाएं।',
         emailProviderNotAllowed: 'कृपया मुख्यधारा या शिक्षा ईमेल का उपयोग करें।',
         enterAccessPassword: 'एक्सेस पासवर्ड दर्ज करें',
         enterEmail: 'ईमेल पता दर्ज करें',

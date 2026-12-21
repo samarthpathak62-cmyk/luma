@@ -2,7 +2,7 @@
 export const FAQ_ITEMS: ReadonlyArray<readonly [string, string]> = [
   [
     'Is Luma Stream free?',
-    'Yes. Creating an account is free and only needs an email confirmation.',
+    'Yes. You can browse titles, details and trailers without an account. A free account (email confirmation only) is needed when you press Play.',
   ],
   [
     'Does Luma Stream host videos?',
@@ -10,7 +10,7 @@ export const FAQ_ITEMS: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     'Why do I need an account?',
-    'An account lets you save favorites, continue watching and keep your history across devices.',
+    'Browsing is open to everyone. An account is asked for when you want to watch, and lets you save favorites, continue watching and keep your history across devices.',
   ],
   [
     'How do I change the audio language?',

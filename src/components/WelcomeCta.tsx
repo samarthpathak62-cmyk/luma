@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 
 import { getAuthInfoFromBrowserCookie } from '@/lib/auth';
 
-/** Public page stays SEO-friendly (Sign in in HTML); logged-in visitors see "Open Luma". */
+/** Guests browse first; an account is only asked for when they press Play. */
 export default function WelcomeCta() {
   const [loggedIn, setLoggedIn] = useState(false);
 
@@ -14,11 +14,21 @@ export default function WelcomeCta() {
   }, []);
 
   return (
-    <Link
-      href={loggedIn ? '/' : '/login'}
-      className='rounded-lg bg-white px-6 py-3 font-semibold text-black hover:bg-zinc-200'
-    >
-      {loggedIn ? 'Open Luma' : 'Sign in / Sign up'}
-    </Link>
+    <>
+      <Link
+        href='/'
+        className='rounded-lg bg-white px-6 py-3 font-semibold text-black hover:bg-zinc-200'
+      >
+        {loggedIn ? 'Open Luma' : 'Start browsing'}
+      </Link>
+      {loggedIn ? null : (
+        <Link
+          href='/login'
+          className='rounded-lg border border-white/20 px-6 py-3 font-semibold hover:bg-white/10'
+        >
+          Sign in
+        </Link>
+      )}
+    </>
   );
 }

@@ -3,7 +3,8 @@
 'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { KeyRound, LogOut, Shield, User, X } from 'lucide-react';
+import { KeyRound, LogIn, LogOut, Shield, User, X } from 'lucide-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -487,6 +488,28 @@ export const UserMenu: React.FC<UserMenuProps> = ({
       </div>
     </>
   );
+
+  if (mounted && !authInfo) {
+    const here =
+      typeof window !== 'undefined'
+        ? window.location.pathname + window.location.search
+        : '/';
+    return (
+      <Link
+        href={`/login?redirect=${encodeURIComponent(here)}`}
+        aria-label='Sign in'
+        className={
+          avatarSize === 'compact'
+            ? triggerClassName ||
+              'flex h-full w-11 items-center justify-center text-zinc-200 hover:text-white'
+            : 'ui-glass-control inline-flex h-11 items-center gap-2 px-4 text-sm font-semibold'
+        }
+      >
+        <LogIn className='h-5 w-5 shrink-0' />
+        {avatarSize === 'compact' ? null : <span>Sign in</span>}
+      </Link>
+    );
+  }
 
   return (
     <>

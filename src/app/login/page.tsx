@@ -1,7 +1,6 @@
 'use client';
 
 import { AlertCircle, CheckCircle, Github } from 'lucide-react';
-import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useState } from 'react';
@@ -23,11 +22,6 @@ type RuntimeConfig = {
 };
 
 type AuthMode = 'login' | 'register';
-
-const GrainGradient = dynamic(
-  () => import('@paper-design/shaders-react').then((mod) => mod.GrainGradient),
-  { ssr: false },
-);
 
 function VersionDisplay() {
   const { t } = useTranslation();
@@ -94,27 +88,10 @@ function VersionDisplay() {
   );
 }
 
-function GrainGradientBackdrop() {
-  const [size, setSize] = useState({ width: 1280, height: 720 });
-
-  useEffect(() => {
-    const updateSize = () => {
-      setSize({
-        width: Math.ceil(window.innerWidth),
-        height: Math.ceil(window.innerHeight),
-      });
-    };
-
-    updateSize();
-    window.addEventListener('resize', updateSize);
-    return () => {
-      window.removeEventListener('resize', updateSize);
-    };
-  }, []);
-
+function LoginBackdrop() {
   return (
-    <div className='pointer-events-none absolute inset-0 overflow-hidden bg-black'>
-      {/* Optional: public/login-bg.jpg (home screen screenshot). Missing file => hidden. */}
+    <div className='pointer-events-none absolute inset-0 overflow-hidden bg-gradient-to-br from-indigo-950 via-black to-fuchsia-950'>
+      {/* Optional: public/login-bg.jpg (home screen screenshot). Missing file => gradient only. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src='/login-bg.jpg'
@@ -123,21 +100,9 @@ function GrainGradientBackdrop() {
         onError={(e) => {
           e.currentTarget.style.display = 'none';
         }}
-        className='absolute inset-0 z-[1] h-full w-full scale-105 object-cover opacity-45 blur-[3px]'
+        className='absolute inset-0 z-[1] h-full w-full scale-110 object-cover opacity-70 blur-[10px]'
       />
-      <div className='absolute inset-0 z-[2] bg-gradient-to-b from-black/50 via-black/30 to-black/70' />
-      <GrainGradient
-        width={size.width}
-        height={size.height}
-        colors={['#7300ff', '#eba8ff', '#00bfff', '#2b00ff']}
-        colorBack='#000000'
-        softness={0.5}
-        intensity={0.5}
-        noise={0.25}
-        shape='corners'
-        speed={1}
-        className='absolute inset-0 h-full w-full'
-      />
+      <div className='absolute inset-0 z-[2] bg-gradient-to-b from-black/40 via-black/20 to-black/60' />
     </div>
   );
 }
@@ -362,7 +327,7 @@ function LoginPageClient() {
 
   return (
     <main className='relative flex min-h-screen items-center justify-center overflow-hidden bg-black px-4 py-12 text-white'>
-      <GrainGradientBackdrop />
+      <LoginBackdrop />
       <div className='fixed right-4 top-4 z-20'>
         <LanguageSwitcher />
       </div>
@@ -460,6 +425,12 @@ function LoginPageClient() {
           {success && (
             <p className='text-sm text-emerald-700 dark:text-emerald-300'>
               {success}
+            </p>
+          )}
+
+          {!success && !error && searchParams.get('reason') === 'watch' && (
+            <p className='rounded-lg bg-sky-500/10 px-3 py-2 text-sm text-sky-800 dark:text-sky-200'>
+              {t('auth.signInToWatch')}
             </p>
           )}
 

@@ -21,7 +21,7 @@ import WelcomeCta from '@/components/WelcomeCta';
 
 const TITLE = 'Luma Stream – Discover Movies, TV Shows & Anime';
 const DESCRIPTION =
-  'Luma Stream is a movie, TV show and anime discovery site: browse trending titles, read details and ratings, and find where to watch in your language. Create a free account to save favorites and continue watching.';
+  'Luma Stream is a movie, TV show and anime discovery site: browse trending titles, read details and ratings, and find where to watch in your language. Browse freely, then create a free account when you are ready to watch.';
 
 export function generateMetadata(): Metadata {
   const base = getSiteUrl();
@@ -43,8 +43,14 @@ export function generateMetadata(): Metadata {
 }
 
 const STEPS = [
-  ['Create a free account', 'Sign up with your email and confirm it once.'],
-  ['Find something to watch', 'Browse trending rows or search any title.'],
+  [
+    'Browse freely',
+    'Explore trending rows, details and trailers without an account.',
+  ],
+  [
+    'Press Play',
+    'Sign in or create a free account the first time you want to watch.',
+  ],
   ['Pick a server & language', 'Switch servers any time if one is slow.'],
 ] as const;
 
@@ -77,9 +83,25 @@ const FEATURES = [
   {
     icon: Smartphone,
     title: 'Any device',
-    text: 'Works in your phone, tablet or desktop browser. No app to install.',
+    text: 'Works in any modern browser, and you can install it on your home screen like an app.',
   },
 ] as const;
+
+/* eslint-disable-next-line @next/next/no-img-element */
+function Shot({ src, alt }: { src: string; alt: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      width={1280}
+      height={720}
+      loading='lazy'
+      decoding='async'
+      className='h-auto w-full rounded-2xl border border-white/10 shadow-2xl shadow-black/60'
+    />
+  );
+}
 
 export default function WelcomePage() {
   const base = getSiteUrl();
@@ -137,8 +159,40 @@ export default function WelcomePage() {
             <InstallApp variant='button' />
           </div>
           <p className='mt-4 text-xs text-zinc-500'>
-            Free account · No app to install · Luma Stream does not host videos
+            Free to browse · Works in your browser or as an installed app · Luma
+            Stream does not host videos
           </p>
+        </div>
+      </section>
+
+      {/* Screenshots */}
+      <section
+        className='mx-auto max-w-5xl px-4 py-12'
+        aria-label='A look inside Luma Stream'
+      >
+        <h2 className='text-center text-2xl font-bold'>A look inside</h2>
+        <p className='mx-auto mt-2 max-w-xl text-center text-sm text-zinc-400'>
+          Real screenshots of Luma Stream.
+        </p>
+        <div className='mt-8 space-y-4'>
+          <Shot
+            src='/screenshots/home-hero.jpg'
+            alt='Luma Stream home screen with a featured title, ratings and a row of trending posters'
+          />
+          <div className='grid gap-4 sm:grid-cols-2'>
+            <Shot
+              src='/screenshots/home-rows.jpg'
+              alt='Continue Watching and Popular Movies rows'
+            />
+            <Shot
+              src='/screenshots/browse.jpg'
+              alt='Browse page with filters and a poster grid with ratings'
+            />
+          </div>
+          <Shot
+            src='/screenshots/detail.jpg'
+            alt='Title page with Play Now, favorite, share and Trailer buttons'
+          />
         </div>
       </section>
 

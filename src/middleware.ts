@@ -3,6 +3,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 import { getAuthInfoFromCookie } from '@/lib/auth';
+import {
+  isGuestApi,
+  isGuestPage,
+  isSameSiteRequest,
+  isWatchPage,
+} from '@/lib/guest-access';
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -102,14 +108,17 @@ function handleAuthFailure(
   request: NextRequest,
   pathname: string,
 ): NextResponse {
-  // 如果是 API 路由，返回 401 状态码
+  // API routes: guests may only call read-only metadata endpoints from our own pages.
   if (pathname.startsWith('/api')) {
+    if (isGuestApi(pathname) && isSameSiteRequest(request.headers)) {
+      return NextResponse.next();
+    }
     return new NextResponse('Unauthorized', { status: 401 });
   }
 
-  // Logged-out visitors (and search crawlers) landing on "/" see the public welcome page.
-  if (pathname === '/' && !request.nextUrl.search) {
-    return NextResponse.redirect(new URL('/welcome', request.url));
+  // Guests can browse; sign-in is only asked when they try to watch.
+  if (isGuestPage(pathname)) {
+    return NextResponse.next();
   }
 
   // 否则重定向到登录页面
@@ -117,6 +126,7 @@ function handleAuthFailure(
   // 保留完整的URL，包括查询参数
   const fullUrl = `${pathname}${request.nextUrl.search}`;
   loginUrl.searchParams.set('redirect', fullUrl);
+  if (isWatchPage(pathname)) loginUrl.searchParams.set('reason', 'watch');
   return NextResponse.redirect(loginUrl);
 }
 

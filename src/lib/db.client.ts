@@ -436,10 +436,29 @@ if (typeof window !== 'undefined') {
 /**
  * 通用�?fetch 函数，处�?401 状态码自动跳转登录
  */
+const GUEST_BROWSE_PATHS = ['/', '/detail', '/search', '/discover', '/curated', '/person'];
+
+/** Guest browsing a public page: user-data reads return empty instead of forcing sign-in. */
+function isGuestBrowsing(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (getAuthInfoFromBrowserCookie()) return false;
+  const path = window.location.pathname;
+  return GUEST_BROWSE_PATHS.some((p) => path === p || (p !== '/' && path.startsWith(`${p}/`)));
+}
+
 async function fetchWithAuth(
   url: string,
   options?: RequestInit
 ): Promise<Response> {
+  if (
+    (options?.method ?? 'GET').toUpperCase() === 'GET' &&
+    isGuestBrowsing()
+  ) {
+    return new Response(url.startsWith('/api/searchhistory') ? '[]' : '{}', {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
   const res = await fetch(url, options);
   if (!res.ok) {
     // 如果�?401 未授权，跳转到登录页�?
