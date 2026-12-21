@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { getAuthInfoFromCookie } from '@/lib/auth';
 import {
+  isExternalEntry,
   isGuestApi,
   isGuestPage,
   isSameSiteRequest,
@@ -16,6 +17,16 @@ export async function middleware(request: NextRequest) {
   // 跳过不需要认证的路径
   if (shouldSkipAuth(pathname)) {
     return NextResponse.next();
+  }
+
+  // Opening the bare site link from outside lands on the welcome page. In-app Home keeps working,
+  // and "/?something" (e.g. the installed app's start URL) goes straight to the app.
+  if (
+    pathname === '/' &&
+    !request.nextUrl.search &&
+    isExternalEntry(request.headers)
+  ) {
+    return NextResponse.redirect(new URL('/welcome', request.url));
   }
 
   const storageType = process.env.NEXT_PUBLIC_STORAGE_TYPE || 'localstorage';

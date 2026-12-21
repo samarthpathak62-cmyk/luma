@@ -1,4 +1,5 @@
 import {
+  isExternalEntry,
   isGuestApi,
   isGuestPage,
   isSameSiteRequest,
@@ -64,5 +65,49 @@ describe('guest access', () => {
       isSameSiteRequest(h({ host: 'a.com', origin: 'https://evil.com' })),
     ).toBe(false);
     expect(isSameSiteRequest(h({ host: 'a.com' }))).toBe(false);
+  });
+});
+
+describe('isExternalEntry', () => {
+  const nav = { 'sec-fetch-dest': 'document', host: 'a.com' };
+  it('treats typed/bookmarked/shared/cross-site opens as external', () => {
+    expect(isExternalEntry(h({ ...nav, 'sec-fetch-site': 'none' }))).toBe(true);
+    expect(
+      isExternalEntry(
+        h({
+          ...nav,
+          'sec-fetch-site': 'cross-site',
+          referer: 'https://google.com/',
+        }),
+      ),
+    ).toBe(true);
+    expect(isExternalEntry(h({ host: 'a.com' }))).toBe(true); // crawler / old browser, no headers
+  });
+  it('does not redirect in-app navigation or reloads', () => {
+    expect(
+      isExternalEntry(h({ ...nav, 'sec-fetch-site': 'same-origin' })),
+    ).toBe(false);
+    expect(
+      isExternalEntry(
+        h({
+          ...nav,
+          'sec-fetch-site': 'none',
+          referer: 'https://a.com/detail?id=1',
+        }),
+      ),
+    ).toBe(false);
+    expect(
+      isExternalEntry(h({ host: 'a.com', referer: 'https://a.com/login' })),
+    ).toBe(false);
+  });
+  it('ignores router/prefetch/data requests', () => {
+    expect(
+      isExternalEntry(h({ ...nav, rsc: '1', 'sec-fetch-site': 'none' })),
+    ).toBe(false);
+    expect(
+      isExternalEntry(
+        h({ 'sec-fetch-dest': 'empty', 'sec-fetch-site': 'none' }),
+      ),
+    ).toBe(false);
   });
 });

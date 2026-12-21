@@ -66,3 +66,26 @@ export function isSameSiteRequest(headers: HeaderReader): boolean {
     return false;
   }
 }
+
+/**
+ * True when "/" is being opened from outside the site (typed URL, bookmark, shared link,
+ * search result, crawler) as a page load. Navigation inside the app (Home button, client-side
+ * routing, reloads of a page reached from the site) is not an external entry, so Home keeps working.
+ */
+export function isExternalEntry(headers: HeaderReader): boolean {
+  const dest = headers.get('sec-fetch-dest');
+  if (dest && dest !== 'document') return false;
+  if (headers.get('rsc') || headers.get('next-router-prefetch')) return false;
+  if (headers.get('sec-fetch-site') === 'same-origin') return false;
+
+  const host = headers.get('host');
+  const referer = headers.get('referer');
+  if (host && referer) {
+    try {
+      if (new URL(referer).host === host) return false;
+    } catch {
+      /* bad referer: treat as external */
+    }
+  }
+  return true;
+}
