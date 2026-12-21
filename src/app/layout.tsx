@@ -11,7 +11,6 @@ import { getSiteUrl } from '@/lib/site-url';
 
 import { GlobalErrorIndicator } from '../components/GlobalErrorIndicator';
 import { I18nProvider } from '../components/I18nProvider';
-import PwaRegister from '../components/PwaRegister';
 import { SiteProvider } from '../components/SiteProvider';
 import { ThemeProvider } from '../components/ThemeProvider';
 
@@ -116,7 +115,6 @@ export default async function RootLayout({
         >
           <I18nProvider>
             <SiteProvider siteName={siteName} announcement={announcement}>
-              <PwaRegister />
               {children}
               <GlobalErrorIndicator />
             </SiteProvider>
