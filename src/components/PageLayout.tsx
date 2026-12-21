@@ -3,6 +3,7 @@ import BrandMark from './BrandMark';
 import DesktopTopHistory from './DesktopTopHistory';
 import DesktopTopSearch from './DesktopTopSearch';
 import DiscordJoinButton from './DiscordJoinButton';
+import InstallApp from './InstallApp';
 import MaintenanceGate from './MaintenanceGate';
 import MobileNavController from './MobileNavController';
 import Sidebar from './Sidebar';
@@ -79,6 +80,7 @@ const PageLayout = ({
               {children}
             </main>
             <BackToTop />
+            <InstallApp />
           </div>
         </div>
       </div>

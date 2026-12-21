@@ -11,6 +11,7 @@ import { getSiteUrl } from '@/lib/site-url';
 
 import { GlobalErrorIndicator } from '../components/GlobalErrorIndicator';
 import { I18nProvider } from '../components/I18nProvider';
+import PwaRegister from '../components/PwaRegister';
 import { SiteProvider } from '../components/SiteProvider';
 import { ThemeProvider } from '../components/ThemeProvider';
 
@@ -37,6 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
       ? { google: process.env.GOOGLE_SITE_VERIFICATION }
       : undefined,
     manifest: '/manifest.json',
+    appleWebApp: { capable: true, title: 'Luma', statusBarStyle: 'black' },
     icons: {
       icon: [
         { url: '/favicon.ico' },
@@ -79,19 +81,11 @@ export default async function RootLayout({
 
   return (
     <html lang='en' suppressHydrationWarning>
-            <head>
+      <head>
         <meta
           name='viewport'
           content='width=device-width, initial-scale=1.0, viewport-fit=cover'
         />
-        <meta name="monetag" content="fab64758fa6cf6271460085b7b414e94" />
-
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(s){s.dataset.zone='12531472',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`,
-          }}
-        />
-
         {/* Serialize runtime flags directly into the initial document. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script
@@ -122,6 +116,7 @@ export default async function RootLayout({
         >
           <I18nProvider>
             <SiteProvider siteName={siteName} announcement={announcement}>
+              <PwaRegister />
               {children}
               <GlobalErrorIndicator />
             </SiteProvider>

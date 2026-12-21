@@ -50,6 +50,7 @@ import PageLayout from '@/components/PageLayout';
 import PosterInfoCard from '@/components/PosterInfoCard';
 import ReleaseYearBadge from '@/components/ReleaseYearBadge';
 import SeasonPickerModal from '@/components/SeasonPickerModal';
+import ShareButton from '@/components/ShareButton';
 import TrailerStreamVideo from '@/components/TrailerStreamVideo';
 
 import { getCurrentTmdbLanguage } from '@/i18n/client';
@@ -786,6 +787,10 @@ function DetailPageClient() {
                       fill={favorited ? 'currentColor' : 'none'}
                     />
                   </button>
+                  <ShareButton
+                    title={detail.title}
+                    className={DETAIL_HERO_ICON_BUTTON_CLASS}
+                  />
                   {detail.trailerUrl ? (
                     <a
                       href={detail.trailerUrl}

@@ -15,6 +15,7 @@ import { getSiteUrl } from '@/lib/site-url';
 
 import CookieNotice from '@/components/CookieNotice';
 import DiscordJoinButton from '@/components/DiscordJoinButton';
+import InstallApp from '@/components/InstallApp';
 import SiteFooter from '@/components/SiteFooter';
 import WelcomeCta from '@/components/WelcomeCta';
 
@@ -133,6 +134,7 @@ export default function WelcomePage() {
           <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
             <WelcomeCta />
             <DiscordJoinButton className='h-12 px-5' />
+            <InstallApp variant='button' />
           </div>
           <p className='mt-4 text-xs text-zinc-500'>
             Free account · No app to install · Luma Stream does not host videos
