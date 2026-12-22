@@ -40,8 +40,7 @@ export default function SiteFooter({ compact = false }: { compact?: boolean }) {
         ))}
       </nav>
       <p className='mt-3'>
-        © {new Date().getFullYear()} Luma Stream. Luma Stream does not host or
-        upload any video files.
+        © {new Date().getFullYear()} Luma Stream. We don&apos;t host any videos.
       </p>
     </footer>
   );

@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: getSiteUrl() ? new URL(getSiteUrl()) : undefined,
     title: siteName,
     description:
-      'Discover movies, TV shows and anime: trending titles, details, trailers and where to watch in your language.',
+      'Find movies, TV shows and anime. See what is trending, read about a title, watch the trailer and pick your language.',
     // Google Search Console HTML-tag verification (set GOOGLE_SITE_VERIFICATION in Cloudflare)
     verification: process.env.GOOGLE_SITE_VERIFICATION
       ? { google: process.env.GOOGLE_SITE_VERIFICATION }

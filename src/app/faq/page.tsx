@@ -5,7 +5,7 @@ import { FAQ_ITEMS } from '@/lib/faq';
 import LegalPage from '@/components/LegalPage';
 
 export const metadata: Metadata = {
-  title: 'FAQ – Luma Stream',
+  title: 'FAQ | Luma Stream',
   description:
     'Answers to common questions about Luma Stream: accounts, languages, servers, cookies and reporting content.',
 };

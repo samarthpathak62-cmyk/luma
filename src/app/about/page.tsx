@@ -3,31 +3,29 @@ import type { Metadata } from 'next';
 import LegalPage from '@/components/LegalPage';
 
 export const metadata: Metadata = {
-  title: 'About – Luma Stream',
+  title: 'About | Luma Stream',
   description:
-    'About Luma Stream: a movie, TV show and anime discovery site with language and server options.',
+    'Luma Stream is a site to find movies, TV shows and anime, check ratings and trailers, and keep a list of favorites.',
 };
 
 export default function AboutPage() {
   return (
     <LegalPage title='About Luma Stream'>
       <p>
-        Luma Stream is a discovery site for movies, TV shows and anime. You can
-        browse trending and top-rated titles, read details, ratings and
-        trailers, and keep a personal library of favorites and watch history.
+        Luma Stream is a place to find movies, TV shows and anime. Check what is
+        trending, read about a title, watch the trailer, and keep a list of your
+        favorites.
       </p>
-      <h2>What we do and don&apos;t do</h2>
+      <h2>A few things to know</h2>
       <ul>
         <li>
-          We provide search, indexing and links. Titles, artwork and metadata
-          come from public sources such as TMDB.
+          Titles, posters and details come from TMDB and other public sources.
         </li>
         <li>
-          We do <strong>not</strong> upload, store or host any video files.
-          Playback is provided by third-party services and is their
-          responsibility.
+          We don&apos;t host, upload or store any videos. Playback comes from
+          players run by other websites, and we don&apos;t control them.
         </li>
-        <li>Creating an account is free and never asks for payment details.</li>
+        <li>An account is free. We never ask for card or payment details.</li>
       </ul>
       <p>
         This product uses the TMDB API but is not endorsed or certified by TMDB.

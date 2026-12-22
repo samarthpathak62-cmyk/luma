@@ -116,7 +116,7 @@ export default function InstallApp({
         <div className='min-w-0 flex-1'>
           <p className='text-sm font-semibold'>Install Luma Stream</p>
           <p className='text-xs text-zinc-400'>
-            Open it like an app from your home screen.
+            Add it to your home screen and it opens like an app.
           </p>
         </div>
         <button

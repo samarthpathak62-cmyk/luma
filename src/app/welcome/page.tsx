@@ -19,9 +19,9 @@ import InstallApp from '@/components/InstallApp';
 import SiteFooter from '@/components/SiteFooter';
 import WelcomeCta from '@/components/WelcomeCta';
 
-const TITLE = 'Luma Stream – Discover Movies, TV Shows & Anime';
+const TITLE = 'Luma Stream | Movies, TV Shows & Anime';
 const DESCRIPTION =
-  'Luma Stream is a movie, TV show and anime discovery site: browse trending titles, read details and ratings, and find where to watch in your language. Browse freely, then create a free account when you are ready to watch.';
+  'Luma Stream is a place to find movies, TV shows and anime. See what is trending, check ratings, watch trailers, and pick your language and server when you hit play.';
 
 export function generateMetadata(): Metadata {
   const base = getSiteUrl();
@@ -44,50 +44,46 @@ export function generateMetadata(): Metadata {
 
 const STEPS = [
   [
-    'Browse freely',
-    'Explore trending rows, details and trailers without an account.',
+    'Look around',
+    'No account needed. Trending, details and trailers are open.',
   ],
-  [
-    'Press Play',
-    'Sign in or create a free account the first time you want to watch.',
-  ],
-  ['Pick a server & language', 'Switch servers any time if one is slow.'],
+  ['Hit Play', 'This part needs a free account. Just an email and a password.'],
+  ['Switch if it lags', 'Server not loading? Try another one from the menu.'],
 ] as const;
 
 const FEATURES = [
   {
     icon: Compass,
-    title: 'Discover',
-    text: 'Trending, top rated and curated rows for movies, TV shows and anime, including Hindi, Tamil, Telugu, Malayalam, Kannada and Korean picks.',
+    title: 'Browse',
+    text: 'Trending and top rated, plus rows for Hindi, Tamil, Telugu, Malayalam, Kannada and Korean titles.',
   },
   {
     icon: PlayCircle,
-    title: 'Rich details',
-    text: 'Cast, ratings, seasons, episodes and trailers for every title.',
+    title: 'Title pages',
+    text: 'Cast, ratings, seasons, episodes and trailers, all on one page.',
   },
   {
     icon: Server,
-    title: 'Multiple servers',
-    text: 'Several third-party servers with live status dots and automatic fallback when one fails.',
+    title: 'Backup servers',
+    text: 'If one server is slow or down, switch to another. A green dot means it is working.',
   },
   {
     icon: Languages,
-    title: 'Your language',
-    text: 'Interface in English, Chinese and Hindi, plus audio and subtitle language preferences.',
+    title: 'Language',
+    text: 'The site works in English, Chinese and Hindi. You can pick an audio language too, but the final track depends on the player.',
   },
   {
     icon: Bookmark,
-    title: 'Your library',
-    text: 'Favorites, history and continue-watching saved to your free account.',
+    title: 'Your list',
+    text: 'Save favorites and carry on where you stopped.',
   },
   {
     icon: Smartphone,
-    title: 'Any device',
-    text: 'Works in any modern browser, and you can install it on your home screen like an app.',
+    title: 'Phone or laptop',
+    text: 'Runs in your browser. You can also add it to your home screen like an app.',
   },
 ] as const;
 
-/* eslint-disable-next-line @next/next/no-img-element */
 function Shot({ src, alt }: { src: string; alt: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -131,7 +127,6 @@ export default function WelcomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero */}
       <section className='relative overflow-hidden px-4 pb-16 pt-12'>
         <div
           aria-hidden='true'
@@ -147,33 +142,34 @@ export default function WelcomePage() {
             className='mx-auto mb-8 h-14 w-auto'
           />
           <h1 className='text-4xl font-bold leading-tight sm:text-5xl'>
-            Discover movies, TV shows{' '}
+            What are you watching{' '}
             <span className='bg-gradient-to-r from-indigo-400 to-fuchsia-400 bg-clip-text text-transparent'>
-              &amp; anime
+              tonight?
             </span>
           </h1>
-          <p className='mx-auto mt-5 max-w-xl text-zinc-300'>{DESCRIPTION}</p>
+          <p className='mx-auto mt-5 max-w-xl text-zinc-300'>
+            Luma Stream is a place to find movies, TV shows and anime. See
+            what&apos;s trending, read up on a title, watch the trailer, and
+            press play when you&apos;ve picked one.
+          </p>
           <div className='mt-8 flex flex-wrap items-center justify-center gap-3'>
             <WelcomeCta />
             <DiscordJoinButton className='h-12 px-5' />
             <InstallApp variant='button' />
           </div>
           <p className='mt-4 text-xs text-zinc-500'>
-            Free to browse · Works in your browser or as an installed app · Luma
-            Stream does not host videos
+            Free to browse. Works in your browser or as an app on your phone.
           </p>
         </div>
       </section>
 
-      {/* Screenshots */}
       <section
         className='mx-auto max-w-5xl px-4 py-12'
-        aria-label='A look inside Luma Stream'
+        aria-label='Screenshots'
       >
-        <h2 className='text-center text-2xl font-bold'>A look inside</h2>
-        <p className='mx-auto mt-2 max-w-xl text-center text-sm text-zinc-400'>
-          Real screenshots of Luma Stream.
-        </p>
+        <h2 className='text-center text-2xl font-bold'>
+          Here&apos;s how it looks
+        </h2>
         <div className='mt-8 space-y-4'>
           <Shot
             src='/screenshots/home-hero.jpg'
@@ -196,7 +192,6 @@ export default function WelcomePage() {
         </div>
       </section>
 
-      {/* How it works */}
       <section
         className='mx-auto max-w-4xl px-4 py-12'
         aria-label='How it works'
@@ -218,11 +213,8 @@ export default function WelcomePage() {
         </ol>
       </section>
 
-      {/* Features */}
       <section className='mx-auto max-w-5xl px-4 py-12' aria-label='Features'>
-        <h2 className='text-center text-2xl font-bold'>
-          Everything in one place
-        </h2>
+        <h2 className='text-center text-2xl font-bold'>What&apos;s inside</h2>
         <div className='mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <div
@@ -237,10 +229,9 @@ export default function WelcomePage() {
         </div>
       </section>
 
-      {/* FAQ */}
       <section className='mx-auto max-w-3xl px-4 py-12' aria-label='FAQ'>
         <h2 className='mb-6 text-center text-2xl font-bold'>
-          Frequently asked questions
+          Questions people ask
         </h2>
         <div className='space-y-3'>
           {FAQ_ITEMS.slice(0, 6).map(([q, a]) => (
@@ -257,15 +248,14 @@ export default function WelcomePage() {
         </div>
         <p className='mt-4 text-center text-sm'>
           <Link href='/faq' className='text-sky-400 hover:underline'>
-            See all questions
+            More questions
           </Link>
         </p>
       </section>
 
-      {/* Final CTA */}
       <section className='px-4 pb-16 text-center'>
-        <h2 className='text-2xl font-bold'>Ready to start?</h2>
-        <div className='mt-5 flex justify-center'>
+        <h2 className='text-2xl font-bold'>Ready?</h2>
+        <div className='mt-5 flex justify-center gap-3'>
           <WelcomeCta />
         </div>
       </section>

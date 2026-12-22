@@ -4,18 +4,18 @@ import LegalPage from '@/components/LegalPage';
 import ReportForm from '@/components/ReportForm';
 
 export const metadata: Metadata = {
-  title: 'Report content – Luma Stream',
+  title: 'Report content | Luma Stream',
   description:
-    'Report copyrighted content, a broken link or send feedback to Luma Stream.',
+    'Request a title, report a broken link or copyrighted content, or send feedback.',
 };
 
 export default function ReportPage() {
   return (
     <LegalPage title='Report content'>
       <p>
-        Use this form to request a title, report copyrighted content or a broken
-        link, or to send feedback. For copyright reports include the exact link and, if you are
-        the rights holder, proof of ownership.
+        Use this form to ask for a title, report a broken link, flag copyrighted
+        content or just tell us what you think. For copyright, add the exact
+        link and proof that the content is yours.
       </p>
       <ReportForm />
     </LegalPage>

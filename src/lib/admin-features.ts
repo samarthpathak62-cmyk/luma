@@ -19,7 +19,7 @@ const REPORT_TYPES: ReportType[] = [
 ];
 
 export const DEFAULT_MAINTENANCE_MESSAGE =
-  'We are performing maintenance and will be back shortly.';
+  'We are fixing a few things. Check back in a bit.';
 
 export function getFeatures(
   config: Pick<AdminConfig, 'Features'>,

@@ -67,7 +67,7 @@ export const resources = {
       },
       legal: {
         defaultAnnouncement:
-          'This site only provides media information search, indexing, and redirect services. Titles, descriptions, artwork, links, and other displayed content come from third-party sites or public information.\n\nThis site does not upload, store, create, edit, or distribute any video files or streaming media.\n\nThe legality, accuracy, completeness, timeliness, safety, and availability of third-party content are the responsibility of the corresponding third parties. This site makes no express or implied warranties and assumes no direct or indirect liability arising from that content.\n\nUsers are responsible for assessing and assuming all risks and legal obligations related to accessing or using third-party content, and must ensure their actions comply with local laws, regulations, and rights-holder permissions.\n\nIf a rights holder believes that related content is infringing or unlawful, please provide valid ownership proof and link information. After verification, this site will take necessary actions such as removal, link disabling, or blocking in accordance with the law.\n\nBy continuing to access or use this site, you acknowledge that you have read, understood, and agreed to this notice.',
+          "Luma Stream is a search and browsing site. We don't host, upload or store any videos. The titles, posters and descriptions come from TMDB and other public sources, and playback comes from players run by other websites that we don't control.\n\nWe can't promise those players will always work, be accurate or be safe, so use them at your own risk and follow the laws where you live.\n\nIf something here belongs to you and you want it removed, send us the link and proof that it's yours through the report page. If it checks out, we'll remove or disable the link.",
       },
       language: {
         english: 'English',
@@ -89,7 +89,7 @@ export const resources = {
         dontHaveAccount: "Don't have an account?",
         email: 'Email',
         emailConfirmed: 'Email confirmed. You can sign in now.',
-        signInToWatch: 'Sign in or create a free account to start watching.',
+        signInToWatch: 'Sign in or make a free account to watch this.',
         emailProviderNotAllowed:
           'Please use a mainstream email provider or an education email address.',
         enterAccessPassword: 'Enter access password',
@@ -435,7 +435,7 @@ export const resources = {
       },
       legal: {
         defaultAnnouncement:
-          '本站仅提供影视信息检索、索引与跳转服务。片名、简介、图片、链接及其他展示内容均来源于第三方网站或公开信息。\n\n本站不上传、不存储、不制作、不编辑、也不分发任何视频文件或流媒体内容。\n\n第三方内容的合法性、准确性、完整性、时效性、安全性及可用性由相应第三方负责。本站不作任何明示或默示担保，也不承担由此产生的直接或间接责任。\n\n用户应自行判断并承担访问或使用第三方内容所涉及的全部风险与法律义务，并确保自身行为符合所在地法律法规及权利人授权要求。\n\n如权利人认为相关内容存在侵权或违法情形，请提供有效的权属证明与链接信息。核实后，本站将依法采取删除、断链、屏蔽等必要措施。\n\n继续访问或使用本站，即表示你已阅读、理解并同意本声明。',
+          "Luma Stream 是一个影视信息搜索与浏览网站。我们不上传、不存储、也不托管任何视频。片名、海报和简介来自 TMDB 等公开来源，播放由其他网站提供的播放器完成，我们无法控制这些播放器。\n\n我们不保证这些播放器始终可用、准确或安全，请自行承担使用风险，并遵守你所在地的法律。\n\n如果这里有内容属于你并希望移除，请通过举报页面提交链接和权属证明。核实无误后，我们会移除或停用相关链接。",
       },
       language: {
         english: 'English',
@@ -820,7 +820,7 @@ export const resources = {
         dontHaveAccount: 'खाता नहीं है?',
         email: 'ईमेल',
         emailConfirmed: 'ईमेल पुष्टि हो गया। अब साइन इन कर सकते हैं।',
-        signInToWatch: 'देखना शुरू करने के लिए साइन इन करें या मुफ़्त अकाउंट बनाएं।',
+        signInToWatch: 'ये देखने के लिए साइन इन करें या मुफ़्त अकाउंट बना लें।',
         emailProviderNotAllowed: 'कृपया मुख्यधारा या शिक्षा ईमेल का उपयोग करें।',
         enterAccessPassword: 'एक्सेस पासवर्ड दर्ज करें',
         enterEmail: 'ईमेल पता दर्ज करें',

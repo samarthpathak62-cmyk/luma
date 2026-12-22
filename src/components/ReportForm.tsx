@@ -46,7 +46,7 @@ export default function ReportForm() {
   if (state === 'done') {
     return (
       <div className='rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-green-300'>
-        Thank you. Your report was received and will be reviewed.
+        Thanks, got it. We will take a look.
       </div>
     );
   }
@@ -86,12 +86,12 @@ export default function ReportForm() {
           rows={5}
           maxLength={2000}
           required
-          placeholder='Describe the issue (at least 10 characters)'
+          placeholder='Tell us what is wrong (at least 10 characters)'
           className={field}
         />
       </label>
       <label className='block text-sm'>
-        Your email (optional, so we can reply)
+        Your email (optional, if you want a reply)
         <input
           type='email'
           value={contact}
@@ -114,7 +114,7 @@ export default function ReportForm() {
         disabled={state === 'sending'}
         className='rounded-lg bg-white px-5 py-2.5 font-semibold text-black hover:bg-zinc-200 disabled:opacity-60'
       >
-        {state === 'sending' ? 'Sending…' : 'Send report'}
+        {state === 'sending' ? 'Sending…' : 'Send'}
       </button>
     </form>
   );

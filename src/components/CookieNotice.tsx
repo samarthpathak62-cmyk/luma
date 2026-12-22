@@ -30,8 +30,8 @@ export default function CookieNotice({ className }: { className?: string }) {
       )}
     >
       <p className='flex-1'>
-        We use a sign-in cookie and local storage to keep you logged in and save
-        your preferences.{' '}
+        We use one cookie to keep you signed in, and your browser's storage for
+        favorites and settings.{' '}
         <Link href='/privacy' className='text-sky-400 hover:underline'>
           Learn more
         </Link>
@@ -48,7 +48,7 @@ export default function CookieNotice({ className }: { className?: string }) {
         }}
         className='shrink-0 rounded-lg bg-white px-3 py-1.5 font-semibold text-black hover:bg-zinc-200'
       >
-        OK
+        Got it
       </button>
     </div>
   );

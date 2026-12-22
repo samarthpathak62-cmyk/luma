@@ -113,10 +113,10 @@ export default function TitleRating({
       </div>
       <span>
         {summary.count > 0
-          ? `${summary.average.toFixed(1)} · ${summary.count} Luma ${
-              summary.count === 1 ? 'rating' : 'ratings'
+          ? `${summary.average.toFixed(1)} from ${summary.count} ${
+              summary.count === 1 ? 'person' : 'people'
             }`
-          : 'Be the first to rate'}
+          : 'Be the first to rate this'}
         {mine ? ` · You: ${mine}★` : ''}
       </span>
     </div>

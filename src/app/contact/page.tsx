@@ -6,29 +6,29 @@ import LegalPage from '@/components/LegalPage';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Contact – Luma Stream',
-  description: 'How to contact the Luma Stream team.',
+  title: 'Contact | Luma Stream',
+  description: 'Get in touch with Luma Stream.',
 };
 
 export default function ContactPage() {
   const email = (process.env.SUPPORT_EMAIL || '').trim();
   return (
     <LegalPage title='Contact'>
-      <p>Questions, account problems or feedback? Reach us here:</p>
+      <p>Got a question, an account problem or some feedback? Reach us here.</p>
       <ul>
         {email ? (
           <li>
             Email: <a href={`mailto:${email}`}>{email}</a>
           </li>
         ) : null}
-        <li>Discord: use the button below to join our community server.</li>
+        <li>Discord: join the server with the button below.</li>
       </ul>
       <div>
         <DiscordJoinButton className='inline-flex w-fit' />
       </div>
       <p>
-        To report content or request removal, see{' '}
-        <a href='/dmca'>DMCA / Report content</a>.
+        Want to report something or ask for a title? Use the{' '}
+        <a href='/report'>report page</a>.
       </p>
     </LegalPage>
   );

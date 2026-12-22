@@ -18,7 +18,7 @@ const manifestTemplate = {
   "id": "/",
   "name": siteName,
   "short_name": siteName,
-  "description": "Discover movies, TV shows and anime",
+  "description": "Movies, TV shows and anime",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

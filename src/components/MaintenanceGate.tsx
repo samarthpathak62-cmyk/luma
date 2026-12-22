@@ -25,13 +25,13 @@ export default function MaintenanceGate({
 
   const message =
     flags.MaintenanceMessage ||
-    'Luma Stream is under maintenance. Please check back soon.';
+    'We are fixing a few things. Check back in a bit.';
 
   if (role === 'owner' || role === 'admin') {
     return (
       <>
         <div className='bg-amber-500 px-4 py-1.5 text-center text-xs font-medium text-black'>
-          Maintenance mode is ON — only admins can see the site.
+          Maintenance mode is on. Only admins can see the site right now.
         </div>
         {children}
       </>
@@ -40,7 +40,7 @@ export default function MaintenanceGate({
 
   return (
     <div className='flex min-h-screen flex-col items-center justify-center bg-black px-6 text-center text-white'>
-      <h1 className='text-2xl font-bold'>We&apos;ll be right back</h1>
+      <h1 className='text-2xl font-bold'>Back in a bit</h1>
       <p className='mt-3 max-w-md text-zinc-400'>{message}</p>
     </div>
   );

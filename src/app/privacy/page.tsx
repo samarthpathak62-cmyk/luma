@@ -3,54 +3,53 @@ import type { Metadata } from 'next';
 import LegalPage from '@/components/LegalPage';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy – Luma Stream',
-  description: 'What data Luma Stream collects and how it is used.',
+  title: 'Privacy Policy | Luma Stream',
+  description: 'What Luma Stream collects and why.',
 };
 
 export default function PrivacyPage() {
   return (
     <LegalPage title='Privacy Policy' updated='December 2026'>
       <p>
-        This page explains what information Luma Stream collects and why. It is
-        a general notice, not legal advice.
+        Here is what we collect and why. Short version: only what the site needs
+        to work, and we don&apos;t sell it.
       </p>
-      <h2>Information we collect</h2>
+      <h2>What we collect</h2>
       <ul>
         <li>
-          <strong>Account data:</strong> username, email address and a hashed
-          password, used to create and secure your account and send the
-          confirmation email.
+          <strong>Your account:</strong> username, email and a password that is
+          stored scrambled (hashed), so we can&apos;t read it. We use these to
+          create your account and send the confirmation email.
         </li>
         <li>
-          <strong>Library data:</strong> favorites, watch history and
-          preferences you save, so they sync to your account.
+          <strong>Your list:</strong> favorites, watch history and settings you
+          save, so they follow you to any device.
         </li>
         <li>
-          <strong>Technical data:</strong> basic request logs (such as IP
-          address and browser type) kept by our hosting provider for security
-          and reliability, and optional privacy-friendly traffic statistics.
+          <strong>Technical stuff:</strong> our hosting provider keeps basic
+          logs (like IP address and browser) for security. We also use simple
+          traffic stats that don&apos;t follow you around the web.
         </li>
       </ul>
-      <h2>How we use it</h2>
+      <h2>What we do with it</h2>
       <p>
-        To run the site, secure accounts, prevent abuse and improve the service.
-        We do not sell your personal data.
+        Run the site, keep accounts safe, stop abuse and fix things. That&apos;s
+        it. We don&apos;t sell your data.
       </p>
-      <h2>Third parties</h2>
+      <h2>Other websites</h2>
       <p>
-        Video players are embedded from third-party services. When you press
-        play, those services may receive your IP address and set their own
-        cookies under their own policies. Email delivery is handled by an email
-        provider.
+        Videos play inside players from other websites. When you press play,
+        they can see your IP address and may set their own cookies, under their
+        own rules. Confirmation emails go out through an email service.
       </p>
       <h2>Cookies</h2>
       <p>
-        We use a sign-in cookie to keep you logged in. Third-party players may
-        use their own cookies.
+        We use one cookie to keep you signed in. The players from other websites
+        may use their own.
       </p>
-      <h2>Your choices</h2>
+      <h2>Deleting your data</h2>
       <p>
-        You can ask us to delete your account and data from the{' '}
+        Want your account and data gone? Ask us on the{' '}
         <a href='/contact'>Contact</a> page.
       </p>
     </LegalPage>

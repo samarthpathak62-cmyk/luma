@@ -1,35 +1,39 @@
-/** Shared by /faq and /welcome. Keep every answer factually true for this site. */
+/** Shared by /faq and /welcome. Keep every answer true for this site. */
 export const FAQ_ITEMS: ReadonlyArray<readonly [string, string]> = [
   [
-    'Is Luma Stream free?',
-    'Yes. You can browse titles, details and trailers without an account. A free account (email confirmation only) is needed when you press Play.',
+    'Is it free?',
+    'Yes. You can browse without an account. When you press Play, you sign up with an email. That is free too.',
   ],
   [
-    'Does Luma Stream host videos?',
-    'No. Luma Stream only provides search, indexing and links. Media is provided by third-party services, which are responsible for their own content.',
+    'Do you host the videos?',
+    "No. We don't upload or store any videos. They play inside players run by other websites.",
   ],
   [
     'Why do I need an account?',
-    'Browsing is open to everyone. An account is asked for when you want to watch, and lets you save favorites, continue watching and keep your history across devices.',
+    'Only to watch. It also lets us save your favorites and where you stopped, on any device.',
   ],
   [
     'How do I change the audio language?',
-    'Open a title, then use the Servers menu. Pick an audio language chip to prefer servers that offer it. Most audio tracks are chosen inside the player itself (Settings / audio icon), because each third-party player controls its own tracks.',
+    "Open the Servers menu while playing and tap a language. Some servers have more than one audio track, and you pick that from the player's own settings. We can't control that part.",
   ],
   [
-    'A server is not working. What should I do?',
-    'Open the Servers menu and pick another one. Servers with a red dot are currently down, and Luma tries to switch automatically when a server fails.',
+    "A server isn't working. Now what?",
+    'Pick another one from the Servers menu. A red dot means that server is down right now. We also try to switch for you.',
   ],
   [
-    'Which cookies and storage do you use?',
-    'One sign-in cookie, plus local storage in your browser for favorites, history and preferences. See the Privacy page for details.',
+    'What cookies do you use?',
+    "One cookie to keep you signed in, plus your browser's storage for favorites, history and settings. More on the Privacy page.",
   ],
   [
-    'How do I report content or a broken link?',
-    'Use the Report content form or the DMCA page. Rights holders should include proof of ownership and the exact link.',
+    "I can't find a title",
+    'Use the Request a title link at the bottom of the page. No promises, but we do read them.',
   ],
   [
-    'How can I contact you?',
-    'Use the Contact page, or join our Discord community if an invite is shown on the site.',
+    'How do I report something?',
+    'Use the report page. For copyright, send the exact link and proof that the content is yours.',
+  ],
+  [
+    'How do I contact you?',
+    "Through the Contact page, or the Discord server if there's an invite on the site.",
   ],
 ];

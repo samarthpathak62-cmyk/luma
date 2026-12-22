@@ -17,9 +17,9 @@ export default function GlobalError({
 
   return (
     <main className='flex min-h-screen flex-col items-center justify-center bg-black px-6 text-center text-white'>
-      <h1 className='text-2xl font-semibold'>Something went wrong</h1>
+      <h1 className='text-2xl font-semibold'>Something broke</h1>
       <p className='mt-2 max-w-md text-zinc-400'>
-        An unexpected error happened. You can try again, or go back home.
+        That wasn&apos;t supposed to happen. Try again, or head back home.
       </p>
       <div className='mt-6 flex gap-3'>
         <button
@@ -32,7 +32,7 @@ export default function GlobalError({
           href='/'
           className='rounded-lg border border-white/20 px-5 py-2.5 hover:bg-white/10'
         >
-          Go home
+          Home
         </Link>
       </div>
     </main>
