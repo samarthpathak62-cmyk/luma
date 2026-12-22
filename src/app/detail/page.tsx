@@ -52,6 +52,7 @@ import PosterInfoCard from '@/components/PosterInfoCard';
 import ReleaseYearBadge from '@/components/ReleaseYearBadge';
 import SeasonPickerModal from '@/components/SeasonPickerModal';
 import ShareButton from '@/components/ShareButton';
+import TitleRating from '@/components/TitleRating';
 import TrailerStreamVideo from '@/components/TrailerStreamVideo';
 
 import { getCurrentTmdbLanguage } from '@/i18n/client';
@@ -756,6 +757,10 @@ function DetailPageClient() {
                     {detail.title}
                   </h1>
                 )}
+
+                <div className='order-last'>
+                  <TitleRating mediaType={detail.mediaType} id={detail.id} />
+                </div>
 
                 <div className='order-last flex flex-wrap items-center gap-3'>
                   {canPlay ? (
