@@ -13,8 +13,8 @@ export default function ReportPage() {
   return (
     <LegalPage title='Report content'>
       <p>
-        Use this form to report copyrighted content, a broken link, or to send
-        feedback. For copyright reports include the exact link and, if you are
+        Use this form to request a title, report copyrighted content or a broken
+        link, or to send feedback. For copyright reports include the exact link and, if you are
         the rights holder, proof of ownership.
       </p>
       <ReportForm />
