@@ -1167,6 +1167,14 @@ function SearchPageClient() {
                     ) : personResults.length === 0 ? (
                       <div className='py-8 text-center text-gray-500 dark:text-gray-400'>
                         {t('common.noSearchResults')}
+                        <div className='mt-2'>
+                          <Link
+                            href='/report?type=request'
+                            className='text-sky-500 hover:underline'
+                          >
+                            Can&apos;t find it? Request a title
+                          </Link>
+                        </div>
                       </div>
                     ) : null}
                   </section>
