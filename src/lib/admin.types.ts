@@ -1,4 +1,9 @@
-export type ReportType = 'copyright' | 'broken' | 'feedback' | 'other';
+export type ReportType =
+  | 'copyright'
+  | 'broken'
+  | 'feedback'
+  | 'request'
+  | 'other';
 
 export interface ContentReport {
   id: string;

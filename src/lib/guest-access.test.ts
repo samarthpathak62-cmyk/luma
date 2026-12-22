@@ -31,9 +31,12 @@ describe('guest access', () => {
   });
 
   it('opens only read-only metadata APIs', () => {
-    ['/api/tmdb/hero', '/api/tmdb/detail', '/api/trailers/imdb/media'].forEach(
-      (p) => expect(isGuestApi(p)).toBe(true),
-    );
+    [
+      '/api/tmdb/hero',
+      '/api/tmdb/detail',
+      '/api/trailers/imdb/media',
+      '/api/ratings/summary',
+    ].forEach((p) => expect(isGuestApi(p)).toBe(true));
     [
       '/api/tmdb/resolve',
       '/api/favorites',
@@ -41,6 +44,7 @@ describe('guest access', () => {
       '/api/player/resolve',
       '/api/admin/config',
       '/api/tmdb/heroic',
+      '/api/ratings',
     ].forEach((p) => expect(isGuestApi(p)).toBe(false));
   });
 

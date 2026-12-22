@@ -35,6 +35,13 @@ describe('parseReportInput', () => {
     });
     expect(r.ok).toBe(true);
   });
+  it('accepts title requests without a link', () => {
+    const r = parseReportInput({
+      type: 'request',
+      message: 'Please add Movie X (2024)',
+    });
+    expect(r.ok).toBe(true);
+  });
   it('rejects short messages and unknown types', () => {
     expect(parseReportInput({ type: 'broken', message: 'short' }).ok).toBe(
       false,

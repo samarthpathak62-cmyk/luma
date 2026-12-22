@@ -19,6 +19,7 @@ const GUEST_API_PREFIXES = [
   '/api/tmdb/detail',
   '/api/tmdb/person',
   '/api/tmdb/recommendations',
+  '/api/ratings/summary',
   '/api/trailers/',
 ];
 

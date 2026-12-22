@@ -44,7 +44,7 @@ interface D1ExecResult {
 }
 
 // 获取全局D1数据库实例
-async function getD1Database(): Promise<D1Database> {
+export async function getD1Database(): Promise<D1Database> {
   const { getCloudflareContext } = await import('@opennextjs/cloudflare');
   const context = await getCloudflareContext({ async: true });
   const env = context.env as unknown as { DB: D1Database };
@@ -448,6 +448,16 @@ export class D1Storage implements IStorage {
       ];
 
       await db.batch(statements);
+
+      // Ratings table is created lazily, so it may not exist yet.
+      try {
+        await db
+          .prepare('DELETE FROM title_ratings WHERE username = ?')
+          .bind(userName)
+          .run();
+      } catch {
+        /* table not created yet */
+      }
     } catch (err) {
       console.error('Failed to delete user:', err);
       throw err;

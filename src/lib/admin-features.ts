@@ -10,7 +10,13 @@ export const MAX_REPORTS = 200;
 export const MAX_AUDIT = 200;
 export const MAX_MAINTENANCE_MESSAGE = 300;
 
-const REPORT_TYPES: ReportType[] = ['copyright', 'broken', 'feedback', 'other'];
+const REPORT_TYPES: ReportType[] = [
+  'copyright',
+  'broken',
+  'feedback',
+  'request',
+  'other',
+];
 
 export const DEFAULT_MAINTENANCE_MESSAGE =
   'We are performing maintenance and will be back shortly.';
