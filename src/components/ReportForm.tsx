@@ -1,12 +1,22 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const field =
   'mt-1 w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-white/40 focus:outline-none';
 
 export default function ReportForm() {
   const [type, setType] = useState('copyright');
+
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('type');
+    if (
+      t &&
+      ['copyright', 'broken', 'feedback', 'request', 'other'].includes(t)
+    ) {
+      setType(t);
+    }
+  }, []);
   const [url, setUrl] = useState('');
   const [message, setMessage] = useState('');
   const [contact, setContact] = useState('');
@@ -52,6 +62,7 @@ export default function ReportForm() {
         >
           <option value='copyright'>Copyright / DMCA</option>
           <option value='broken'>Broken link or server</option>
+          <option value='request'>Request a title</option>
           <option value='feedback'>Feedback</option>
           <option value='other'>Other</option>
         </select>
@@ -66,7 +77,9 @@ export default function ReportForm() {
         />
       </label>
       <label className='block text-sm'>
-        Details
+        {type === 'request'
+          ? 'Title name, year and type (movie / series / anime)'
+          : 'Details'}
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}

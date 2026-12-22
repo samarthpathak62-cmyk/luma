@@ -8,6 +8,7 @@ const LINKS = [
   ['FAQ', '/faq'],
   ['DMCA', '/dmca'],
   ['Report content', '/report'],
+  ['Request a title', '/report?type=request'],
 ] as const;
 
 export default function SiteFooter({ compact = false }: { compact?: boolean }) {
