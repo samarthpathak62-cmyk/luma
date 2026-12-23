@@ -6,12 +6,14 @@ export interface ServerFlags {
   MaintenanceMode: boolean;
   MaintenanceMessage: string;
   DisabledProviders: string[];
+  RewardsEnabled: boolean;
 }
 
 const DEFAULT_FLAGS: ServerFlags = {
   MaintenanceMode: false,
   MaintenanceMessage: '',
   DisabledProviders: [],
+  RewardsEnabled: false,
 };
 
 let cache: { at: number; flags: ServerFlags } | null = null;
@@ -40,6 +42,7 @@ export function useServerFlags(): ServerFlags {
           DisabledProviders: Array.isArray(f.DisabledProviders)
             ? f.DisabledProviders.filter((x: unknown) => typeof x === 'string')
             : [],
+          RewardsEnabled: !!data?.RewardsEnabled,
         };
         cache = { at: Date.now(), flags: next };
         setFlags(next);
