@@ -3,7 +3,16 @@
 'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { KeyRound, LogIn, LogOut, Shield, User, X } from 'lucide-react';
+import {
+  KeyRound,
+  LogIn,
+  LogOut,
+  Shield,
+  Trophy,
+  User,
+  UserCircle,
+  X,
+} from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -12,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 
 import { getAuthInfoFromBrowserCookie } from '@/lib/auth';
 import { checkForUpdates, UpdateStatus } from '@/lib/version';
+import { useServerFlags } from '@/hooks/useServerFlags';
 
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
@@ -36,6 +46,7 @@ export const UserMenu: React.FC<UserMenuProps> = ({
 }) => {
   const { t } = useTranslation();
   const router = useRouter();
+  const { RewardsEnabled } = useServerFlags();
   const shouldReduceMotion = useReducedMotion();
   const triggerRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -362,6 +373,27 @@ export const UserMenu: React.FC<UserMenuProps> = ({
         {/* 菜单项 */}
         <div className='pt-1'>
           <LanguageSwitcher variant='menuItem' />
+
+          {RewardsEnabled && (
+            <>
+              <Link
+                href='/profile'
+                onClick={() => setIsOpen(false)}
+                className='ui-glass-row flex w-full items-center gap-2 px-2.5 py-2 text-left text-[13px] text-zinc-200 hover:text-white'
+              >
+                <UserCircle className='h-3.5 w-3.5 text-zinc-400' />
+                <span className='font-medium'>My profile</span>
+              </Link>
+              <Link
+                href='/leaderboard'
+                onClick={() => setIsOpen(false)}
+                className='ui-glass-row flex w-full items-center gap-2 px-2.5 py-2 text-left text-[13px] text-zinc-200 hover:text-white'
+              >
+                <Trophy className='h-3.5 w-3.5 text-zinc-400' />
+                <span className='font-medium'>Leaderboard</span>
+              </Link>
+            </>
+          )}
 
           {/* 管理面板按钮 */}
           {showAdminPanel && (
