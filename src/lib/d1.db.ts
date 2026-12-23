@@ -458,6 +458,16 @@ export class D1Storage implements IStorage {
       } catch {
         /* table not created yet */
       }
+      for (const table of ['user_profiles', 'user_days', 'mission_claims']) {
+        try {
+          await db
+            .prepare(`DELETE FROM ${table} WHERE username = ?`)
+            .bind(userName)
+            .run();
+        } catch {
+          /* table not created yet */
+        }
+      }
     } catch (err) {
       console.error('Failed to delete user:', err);
       throw err;

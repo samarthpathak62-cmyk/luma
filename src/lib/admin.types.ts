@@ -15,6 +15,15 @@ export interface ContentReport {
   status: 'open' | 'resolved';
 }
 
+export interface GamificationSettings {
+  Enabled: boolean;
+  /** Leaderboard stays hidden until this many people have made their profile public. */
+  MinBoardUsers: number;
+  HiddenUsers: string[];
+  DisabledMissions: string[];
+  DisabledBadges: string[];
+}
+
 export interface AuditEntry {
   ts: number;
   actor: string;
@@ -46,6 +55,7 @@ export interface AdminConfig {
     }[];
   };
   Features?: Partial<FeatureFlags>;
+  Gamification?: Partial<GamificationSettings>;
   Reports?: ContentReport[];
   AuditLog?: AuditEntry[];
 }

@@ -22,7 +22,7 @@ export function ratingsSupported(): boolean {
 
 let tableReady: Promise<void> | null = null;
 
-async function db() {
+export async function getRatingsDb() {
   const d = await getD1Database();
   if (!tableReady) {
     tableReady = d
@@ -50,7 +50,7 @@ async function db() {
 export async function getSummary(
   key: string,
 ): Promise<{ average: number; count: number }> {
-  const d = await db();
+  const d = await getRatingsDb();
   const row = await d
     .prepare(
       'SELECT AVG(rating) AS avg, COUNT(*) AS cnt FROM title_ratings WHERE media_key = ?',
@@ -68,7 +68,7 @@ export async function getMine(
   username: string,
   key: string,
 ): Promise<number | null> {
-  const d = await db();
+  const d = await getRatingsDb();
   const row = await d
     .prepare(
       'SELECT rating FROM title_ratings WHERE username = ? AND media_key = ?',
@@ -83,7 +83,7 @@ export async function setRating(
   key: string,
   rating: number,
 ): Promise<void> {
-  const d = await db();
+  const d = await getRatingsDb();
   await d
     .prepare(
       'INSERT INTO title_ratings (username, media_key, rating, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(username, media_key) DO UPDATE SET rating = excluded.rating, updated_at = excluded.updated_at',
@@ -96,7 +96,7 @@ export async function deleteRating(
   username: string,
   key: string,
 ): Promise<void> {
-  const d = await db();
+  const d = await getRatingsDb();
   await d
     .prepare('DELETE FROM title_ratings WHERE username = ? AND media_key = ?')
     .bind(username, key)

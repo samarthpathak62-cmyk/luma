@@ -19,6 +19,7 @@ describe('guest access', () => {
       '/discover',
       '/curated/hindi',
       '/person/12',
+      '/leaderboard',
     ].forEach((p) => expect(isGuestPage(p)).toBe(true));
     [
       '/play',
@@ -27,6 +28,8 @@ describe('guest access', () => {
       '/admin',
       '/warning',
       '/detailx',
+      '/profile',
+      '/u/bob',
     ].forEach((p) => expect(isGuestPage(p)).toBe(false));
   });
 
@@ -113,5 +116,14 @@ describe('isExternalEntry', () => {
         h({ 'sec-fetch-dest': 'empty', 'sec-fetch-site': 'none' }),
       ),
     ).toBe(false);
+  });
+});
+
+describe('rewards routes', () => {
+  it('opens only the leaderboard to guests', () => {
+    expect(isGuestApi('/api/gamification/leaderboard')).toBe(true);
+    ['me', 'ping', 'claim', 'profile', 'user'].forEach((x) =>
+      expect(isGuestApi(`/api/gamification/${x}`)).toBe(false),
+    );
   });
 });

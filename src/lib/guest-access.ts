@@ -9,6 +9,7 @@ const GUEST_PAGE_PREFIXES = [
   '/discover',
   '/curated',
   '/person',
+  '/leaderboard',
 ];
 
 /** Read-only metadata endpoints the browse pages need. */
@@ -20,6 +21,7 @@ const GUEST_API_PREFIXES = [
   '/api/tmdb/person',
   '/api/tmdb/recommendations',
   '/api/ratings/summary',
+  '/api/gamification/leaderboard',
   '/api/trailers/',
 ];
 
