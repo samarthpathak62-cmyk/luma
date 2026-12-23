@@ -12,6 +12,7 @@ import { getAuthInfoFromBrowserCookie } from '@/lib/auth';
 import {
   BackupPanel,
   FeaturesPanel,
+  GamificationPanel,
   OverviewPanel,
   ReportsPanel,
 } from '@/components/admin/AdminExtras';
@@ -795,6 +796,7 @@ function AdminPageClient() {
     siteConfig: false,
     overview: true,
     features: false,
+    rewards: false,
     reports: false,
     backup: false,
   });
@@ -939,6 +941,23 @@ function AdminPageClient() {
             onToggle={() => toggleTab('features')}
           >
             <FeaturesPanel initial={(config as any)?.Features} onSaved={bump} />
+          </CollapsibleTab>
+
+          <CollapsibleTab
+            title='Rewards & Leaderboard'
+            icon={
+              <Settings
+                size={20}
+                className='text-gray-600 dark:text-gray-400'
+              />
+            }
+            isExpanded={expandedTabs.rewards}
+            onToggle={() => toggleTab('rewards')}
+          >
+            <GamificationPanel
+              initial={(config as any)?.Gamification}
+              onSaved={bump}
+            />
           </CollapsibleTab>
 
           <CollapsibleTab
