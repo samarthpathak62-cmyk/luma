@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import type { AuditEntry, ContentReport } from '@/lib/admin.types';
+import { BADGES, MISSIONS } from '@/lib/gamification-core';
 import { TMDB_PLAYER_PROVIDERS } from '@/lib/tmdb-player-sources';
 
 const card =
@@ -328,6 +329,156 @@ export function BackupPanel() {
       <a href='/api/admin/export' className={`${primary} inline-block`}>
         Download backup
       </a>
+    </div>
+  );
+}
+
+export function GamificationPanel({
+  initial,
+  onSaved,
+}: {
+  initial?: {
+    Enabled?: boolean;
+    MinBoardUsers?: number;
+    HiddenUsers?: string[];
+    DisabledMissions?: string[];
+    DisabledBadges?: string[];
+  };
+  onSaved: () => void;
+}) {
+  const [enabled, setEnabled] = useState(initial?.Enabled !== false);
+  const [minUsers, setMinUsers] = useState(initial?.MinBoardUsers ?? 10);
+  const [hidden, setHidden] = useState((initial?.HiddenUsers || []).join(', '));
+  const [offMissions, setOffMissions] = useState<string[]>(
+    initial?.DisabledMissions || [],
+  );
+  const [offBadges, setOffBadges] = useState<string[]>(
+    initial?.DisabledBadges || [],
+  );
+  const [saving, setSaving] = useState(false);
+  const [note, setNote] = useState('');
+
+  const flip = (list: string[], id: string) =>
+    list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+
+  const save = async () => {
+    setSaving(true);
+    setNote('');
+    try {
+      const r = await fetch('/api/admin/gamification', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          Enabled: enabled,
+          MinBoardUsers: Number(minUsers),
+          HiddenUsers: hidden
+            .split(',')
+            .map((x) => x.trim())
+            .filter(Boolean),
+          DisabledMissions: offMissions,
+          DisabledBadges: offBadges,
+        }),
+      });
+      const d = (await r.json()) as any;
+      if (!r.ok) throw new Error(d.error || 'Save failed');
+      setNote('Saved.');
+      onSaved();
+    } catch (e) {
+      setNote(e instanceof Error ? e.message : 'Save failed');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className='space-y-6'>
+      <div className={card}>
+        <label className='flex items-center gap-3'>
+          <input
+            type='checkbox'
+            checked={enabled}
+            onChange={(e) => setEnabled(e.target.checked)}
+          />
+          <span className='text-sm font-medium'>
+            Rewards on (points, badges, missions, profiles, leaderboard)
+          </span>
+        </label>
+        <p className='mt-2 text-xs text-gray-500'>
+          Needs the D1 database. Turning this off hides everything but keeps
+          people&apos;s progress.
+        </p>
+      </div>
+
+      <div className={card}>
+        <label className='text-sm font-medium'>
+          Leaderboard opens after this many public profiles
+        </label>
+        <input
+          type='number'
+          min={0}
+          max={100}
+          value={minUsers}
+          onChange={(e) => setMinUsers(Number(e.target.value))}
+          className='mt-2 block w-24 rounded-md border border-gray-300 bg-white px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-800'
+        />
+        <p className='mt-2 text-xs text-gray-500'>
+          An empty board looks sad, so it stays hidden until there are enough
+          people. Set 0 to always show it.
+        </p>
+      </div>
+
+      <div className={card}>
+        <label className='text-sm font-medium'>
+          Hide these users from the leaderboard and public pages
+        </label>
+        <input
+          value={hidden}
+          onChange={(e) => setHidden(e.target.value)}
+          placeholder='username1, username2'
+          className='mt-2 block w-full rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm dark:border-gray-600 dark:bg-gray-800'
+        />
+      </div>
+
+      <div className={card}>
+        <p className='mb-2 text-sm font-medium'>
+          Missions (untick to turn off)
+        </p>
+        <div className='grid gap-1.5 sm:grid-cols-2'>
+          {MISSIONS.map((m) => (
+            <label key={m.id} className='flex items-center gap-2 text-sm'>
+              <input
+                type='checkbox'
+                checked={!offMissions.includes(m.id)}
+                onChange={() => setOffMissions(flip(offMissions, m.id))}
+              />
+              {m.title} ({m.points})
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className={card}>
+        <p className='mb-2 text-sm font-medium'>Badges (untick to turn off)</p>
+        <div className='grid gap-1.5 sm:grid-cols-2'>
+          {BADGES.map((b) => (
+            <label key={b.id} className='flex items-center gap-2 text-sm'>
+              <input
+                type='checkbox'
+                checked={!offBadges.includes(b.id)}
+                onChange={() => setOffBadges(flip(offBadges, b.id))}
+              />
+              {b.name}
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className='flex items-center gap-3'>
+        <button className={primary} onClick={save} disabled={saving}>
+          {saving ? 'Saving…' : 'Save'}
+        </button>
+        {note ? <span className='text-sm text-gray-500'>{note}</span> : null}
+      </div>
     </div>
   );
 }
